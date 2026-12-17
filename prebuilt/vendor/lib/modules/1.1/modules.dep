@@ -1,229 +1,379 @@
-/vendor/lib/modules/qcom_pm8008-regulator.ko:
-/vendor/lib/modules/audio_prm_dlkm.ko: /vendor/lib/modules/spf_core_dlkm.ko /vendor/lib/modules/gpr_dlkm.ko /vendor/lib/modules/snd_event_dlkm.ko /vendor/lib/modules/q6_notifier_dlkm.ko /vendor/lib/modules/q6_pdr_dlkm.ko
-/vendor/lib/modules/goodix_fp.ko:
-/vendor/lib/modules/qce50_dlkm.ko: /vendor/lib/modules/sps_drv.ko
-/vendor/lib/modules/soc_sleep_stats.ko:
-/vendor/lib/modules/cpufreq_userspace.ko:
-/vendor/lib/modules/qcom-smb1398-charger.ko:
-/vendor/lib/modules/smp2p_sleepstate.ko:
-/vendor/lib/modules/xm_adapter_class.ko:
-/vendor/lib/modules/debugcc-khaje.ko:
-/vendor/lib/modules/eud.ko:
-/vendor/lib/modules/qcom_spss.ko: /vendor/lib/modules/mdt_loader.ko
-/vendor/lib/modules/stm_p_basic.ko: /vendor/lib/modules/stm_core.ko
-/vendor/lib/modules/qcom-dload-mode.ko:
-/vendor/lib/modules/qcedev-mod_dlkm.ko: /vendor/lib/modules/qce50_dlkm.ko /vendor/lib/modules/sps_drv.ko
-/vendor/lib/modules/nxp-nci.ko: /vendor/lib/modules/smcinvoke_dlkm.ko /vendor/lib/modules/qseecom_dlkm.ko
-/vendor/lib/modules/rpm_smd_cooling_device.ko:
-/vendor/lib/modules/mbhc_dlkm.ko: /vendor/lib/modules/fsa4480-i2c.ko /vendor/lib/modules/ucsi_glink.ko /vendor/lib/modules/pmic_glink.ko
-/vendor/lib/modules/cpu_hotplug.ko:
-/vendor/lib/modules/qcom_aoss.ko:
-/vendor/lib/modules/coresight.ko:
-/vendor/lib/modules/rndisipam.ko: /vendor/lib/modules/ipam.ko /vendor/lib/modules/gsim.ko /vendor/lib/modules/qcom_va_minidump.ko /vendor/lib/modules/ipa_fmwk.ko /vendor/lib/modules/mdt_loader.ko
-/vendor/lib/modules/rpm_master_stat.ko:
-/vendor/lib/modules/qcom_tsens.ko:
-/vendor/lib/modules/q6_notifier_dlkm.ko: /vendor/lib/modules/q6_pdr_dlkm.ko
-/vendor/lib/modules/tcpc_rt1711h.ko: /vendor/lib/modules/tcpc_class.ko /vendor/lib/modules/class-dual-role.ko
-/vendor/lib/modules/rpm-smd-debug.ko:
-/vendor/lib/modules/pm8941-pwrkey.ko:
-/vendor/lib/modules/guestvm_loader.ko:
-/vendor/lib/modules/sipa_dlkm.ko:
-/vendor/lib/modules/qcom_rpm.ko:
-/vendor/lib/modules/coresight-dummy.ko: /vendor/lib/modules/coresight.ko
-/vendor/lib/modules/usb_f_gsi.ko: /vendor/lib/modules/ipa_fmwk.ko /vendor/lib/modules/dwc3-msm.ko
-/vendor/lib/modules/phy-qcom-ufs-qmp-v4-kalama.ko:
-/vendor/lib/modules/qfprom-sys.ko:
-/vendor/lib/modules/usb_bam.ko: /vendor/lib/modules/sps_drv.ko
-/vendor/lib/modules/leds-qti-flash.ko: /vendor/lib/modules/qti_battery_charger.ko /vendor/lib/modules/panel_event_notifier.ko /vendor/lib/modules/pmic_glink.ko
-/vendor/lib/modules/qcom-qpnp-qg.ko:
-/vendor/lib/modules/hung_task_enh.ko:
-/vendor/lib/modules/phy-qcom-ufs-qmp-v4-waipio.ko:
-/vendor/lib/modules/qcom_iommu_debug.ko:
-/vendor/lib/modules/qcom_ramdump.ko:
-/vendor/lib/modules/msm-mmrm.ko:
-/vendor/lib/modules/audio_pkt_dlkm.ko: /vendor/lib/modules/audpkt_ion_dlkm.ko /vendor/lib/modules/spf_core_dlkm.ko /vendor/lib/modules/gpr_dlkm.ko /vendor/lib/modules/snd_event_dlkm.ko /vendor/lib/modules/q6_notifier_dlkm.ko /vendor/lib/modules/q6_pdr_dlkm.ko
-/vendor/lib/modules/lmh_cpu_vdd_cdev.ko:
-/vendor/lib/modules/msm_sysstats.ko:
-/vendor/lib/modules/stm_p_ost.ko: /vendor/lib/modules/stm_core.ko
-/vendor/lib/modules/msm_video.ko: /vendor/lib/modules/msm-mmrm.ko /vendor/lib/modules/mdt_loader.ko
-/vendor/lib/modules/qcom_q6v5_pas.ko: /vendor/lib/modules/qcom_ramdump.ko /vendor/lib/modules/qcom_pil_info.ko /vendor/lib/modules/qcom_q6v5.ko /vendor/lib/modules/qcom_aoss.ko /vendor/lib/modules/mdt_loader.ko
-/vendor/lib/modules/cnss_prealloc.ko:
-/vendor/lib/modules/fpc1020_platform_tee.ko:
-/vendor/lib/modules/spi-msm-geni.ko:
-/vendor/lib/modules/swr_ctrl_dlkm.ko: /vendor/lib/modules/swr_dlkm.ko /vendor/lib/modules/spf_core_dlkm.ko /vendor/lib/modules/gpr_dlkm.ko /vendor/lib/modules/snd_event_dlkm.ko /vendor/lib/modules/q6_notifier_dlkm.ko /vendor/lib/modules/q6_pdr_dlkm.ko
-/vendor/lib/modules/leds-aw2016.ko:
-/vendor/lib/modules/microdump_collector.ko: /vendor/lib/modules/qcom_ramdump.ko
-/vendor/lib/modules/coresight-csr.ko: /vendor/lib/modules/coresight.ko
-/vendor/lib/modules/qti_qmi_cdev.ko:
-/vendor/lib/modules/altmode-glink.ko: /vendor/lib/modules/pmic_glink.ko
-/vendor/lib/modules/coresight-tmc.ko: /vendor/lib/modules/usb_f_qdss.ko /vendor/lib/modules/usb_bam.ko /vendor/lib/modules/coresight-csr.ko /vendor/lib/modules/dwc3-msm.ko /vendor/lib/modules/coresight.ko /vendor/lib/modules/sps_drv.ko
-/vendor/lib/modules/rq_stats.ko:
-/vendor/lib/modules/spmi-glink-debug.ko: /vendor/lib/modules/pmic_glink.ko
-/vendor/lib/modules/qcom-smb1355-charger.ko:
-/vendor/lib/modules/msm_geni_serial.ko:
-/vendor/lib/modules/nopmi-chg.ko: /vendor/lib/modules/qcom-pmic-voter.ko /vendor/lib/modules/xm_adapter_class.ko
-/vendor/lib/modules/phy-msm-ssusb-qmp.ko:
-/vendor/lib/modules/msm_kgsl.ko: /vendor/lib/modules/msm_performance.ko /vendor/lib/modules/qcom_va_minidump.ko /vendor/lib/modules/qcom-dcvs.ko /vendor/lib/modules/mdt_loader.ko
-/vendor/lib/modules/reboot-mode.ko:
-/vendor/lib/modules/cx_ipeak_cdev.ko:
-/vendor/lib/modules/qcom_lpm.ko:
-/vendor/lib/modules/gpr_dlkm.ko: /vendor/lib/modules/snd_event_dlkm.ko /vendor/lib/modules/q6_notifier_dlkm.ko /vendor/lib/modules/q6_pdr_dlkm.ko
-/vendor/lib/modules/serial_num.ko:
-/vendor/lib/modules/msm_performance.ko:
-/vendor/lib/modules/cdsprm.ko:
-/vendor/lib/modules/wcd937x_slave_dlkm.ko: /vendor/lib/modules/swr_dlkm.ko
-/vendor/lib/modules/clk-rpm.ko: /vendor/lib/modules/qcom_rpm.ko
-/vendor/lib/modules/icc-test.ko:
-/vendor/lib/modules/phy-xgene.ko:
-/vendor/lib/modules/ehset.ko:
-/vendor/lib/modules/fs1815_dlkm.ko:
-/vendor/lib/modules/dispcc-khaje.ko:
-/vendor/lib/modules/frpc-adsprpc.ko: /vendor/lib/modules/qcom_ramdump.ko
-/vendor/lib/modules/qcom-pon.ko: /vendor/lib/modules/reboot-mode.ko
-/vendor/lib/modules/mdt_loader.ko:
-/vendor/lib/modules/qti_devfreq_cdev.ko:
-/vendor/lib/modules/q6_pdr_dlkm.ko:
-/vendor/lib/modules/xm_pd_adapter.ko: /vendor/lib/modules/xm_adapter_class.ko /vendor/lib/modules/tcpc_class.ko /vendor/lib/modules/class-dual-role.ko
-/vendor/lib/modules/coresight-replicator.ko: /vendor/lib/modules/coresight.ko
-/vendor/lib/modules/camera.ko: /vendor/lib/modules/cx_ipeak.ko /vendor/lib/modules/leds-qti-flash.ko /vendor/lib/modules/qti_battery_charger.ko /vendor/lib/modules/panel_event_notifier.ko /vendor/lib/modules/pmic_glink.ko
-/vendor/lib/modules/core_hang_detect.ko:
-/vendor/lib/modules/qpnp-pdphy.ko:
-/vendor/lib/modules/stm_nfc_i2c.ko:
-/vendor/lib/modules/usb_f_ccid.ko:
-/vendor/lib/modules/qcom-dcvs.ko:
-/vendor/lib/modules/refgen.ko:
-/vendor/lib/modules/stub_dlkm.ko:
-/vendor/lib/modules/rmnet_ctl.ko: /vendor/lib/modules/ipa_fmwk.ko
-/vendor/lib/modules/bcl_pmic5.ko:
-/vendor/lib/modules/rdbg.ko:
-/vendor/lib/modules/class-dual-role.ko:
-/vendor/lib/modules/goodix_ts_9896.ko: /vendor/lib/modules/xiaomi_touch_game.ko /vendor/lib/modules/lct_tp.ko /vendor/lib/modules/nopmi-chg.ko /vendor/lib/modules/qcom-pmic-voter.ko /vendor/lib/modules/panel_event_notifier.ko /vendor/lib/modules/xm_adapter_class.ko
-/vendor/lib/modules/icnss2.ko: /vendor/lib/modules/wlan_firmware_service.ko /vendor/lib/modules/qcom_ramdump.ko
-/vendor/lib/modules/heap_mem_ext_v01.ko:
-/vendor/lib/modules/ln8000_charger.ko:
-/vendor/lib/modules/ucsi_glink.ko: /vendor/lib/modules/pmic_glink.ko
-/vendor/lib/modules/stm_core.ko:
-/vendor/lib/modules/bwmon.ko: /vendor/lib/modules/qcom-dcvs.ko
-/vendor/lib/modules/gsim.ko: /vendor/lib/modules/qcom_va_minidump.ko
-/vendor/lib/modules/rx_macro_dlkm.ko: /vendor/lib/modules/swr_ctrl_dlkm.ko /vendor/lib/modules/wcd_core_dlkm.ko /vendor/lib/modules/bolero_cdc_dlkm.ko /vendor/lib/modules/swr_dlkm.ko /vendor/lib/modules/spf_core_dlkm.ko /vendor/lib/modules/gpr_dlkm.ko /vendor/lib/modules/snd_event_dlkm.ko /vendor/lib/modules/q6_notifier_dlkm.ko /vendor/lib/modules/q6_pdr_dlkm.ko
-/vendor/lib/modules/boot_stats.ko:
-/vendor/lib/modules/coresight-tpdm.ko: /vendor/lib/modules/coresight.ko
-/vendor/lib/modules/wcd937x_dlkm.ko: /vendor/lib/modules/mbhc_dlkm.ko /vendor/lib/modules/fsa4480-i2c.ko /vendor/lib/modules/ucsi_glink.ko /vendor/lib/modules/sipa_dlkm.ko /vendor/lib/modules/wcd9xxx_dlkm.ko /vendor/lib/modules/audio_prm_dlkm.ko /vendor/lib/modules/aw87xxx_dlkm.ko /vendor/lib/modules/fs1815_dlkm.ko /vendor/lib/modules/wcd_core_dlkm.ko /vendor/lib/modules/swr_dlkm.ko /vendor/lib/modules/pmic_glink.ko /vendor/lib/modules/spf_core_dlkm.ko /vendor/lib/modules/gpr_dlkm.ko /vendor/lib/modules/snd_event_dlkm.ko /vendor/lib/modules/q6_notifier_dlkm.ko /vendor/lib/modules/q6_pdr_dlkm.ko
-/vendor/lib/modules/pd_policy_manager.ko: /vendor/lib/modules/nopmi-chg.ko /vendor/lib/modules/qcom-pmic-voter.ko /vendor/lib/modules/xm_adapter_class.ko /vendor/lib/modules/tcpc_class.ko /vendor/lib/modules/class-dual-role.ko
-/vendor/lib/modules/bq2589x_charger.ko: /vendor/lib/modules/qcom-pmic-voter.ko /vendor/lib/modules/tcpc_class.ko /vendor/lib/modules/class-dual-role.ko
-/vendor/lib/modules/coresight-tpda.ko: /vendor/lib/modules/coresight.ko
-/vendor/lib/modules/fsa4480-i2c.ko: /vendor/lib/modules/ucsi_glink.ko /vendor/lib/modules/pmic_glink.ko
-/vendor/lib/modules/ipa_fmwk.ko:
-/vendor/lib/modules/i2c-msm-geni.ko:
-/vendor/lib/modules/qrng_dlkm.ko:
-/vendor/lib/modules/sg.ko:
-/vendor/lib/modules/q6_dlkm.ko:
-/vendor/lib/modules/usb_f_cdev.ko:
-/vendor/lib/modules/panel_event_notifier.ko:
-/vendor/lib/modules/charger-ulog-glink.ko: /vendor/lib/modules/pmic_glink.ko
-/vendor/lib/modules/tcpc_class.ko: /vendor/lib/modules/class-dual-role.ko
-/vendor/lib/modules/cx_ipeak.ko:
-/vendor/lib/modules/qcom-spmi-temp-alarm.ko:
-/vendor/lib/modules/gpucc-khaje.ko:
-/vendor/lib/modules/usb_f_diag.ko:
-/vendor/lib/modules/btpower.ko: /vendor/lib/modules/cnss_utils.ko
-/vendor/lib/modules/leds-qpnp-vibrator-ldo-tz.ko:
-/vendor/lib/modules/stm_ftrace.ko: /vendor/lib/modules/stm_core.ko
-/vendor/lib/modules/tz_log_dlkm.ko:
-/vendor/lib/modules/va_macro_dlkm.ko: /vendor/lib/modules/swr_ctrl_dlkm.ko /vendor/lib/modules/wcd_core_dlkm.ko /vendor/lib/modules/bolero_cdc_dlkm.ko /vendor/lib/modules/swr_dlkm.ko /vendor/lib/modules/spf_core_dlkm.ko /vendor/lib/modules/gpr_dlkm.ko /vendor/lib/modules/snd_event_dlkm.ko /vendor/lib/modules/q6_notifier_dlkm.ko /vendor/lib/modules/q6_pdr_dlkm.ko
-/vendor/lib/modules/rmnet_wlan.ko: /vendor/lib/modules/rmnet_core.ko /vendor/lib/modules/rmnet_ctl.ko /vendor/lib/modules/ipa_fmwk.ko
-/vendor/lib/modules/qcom-vadc-common.ko:
-/vendor/lib/modules/audpkt_ion_dlkm.ko:
-/vendor/lib/modules/batt-ds28e16.ko: /vendor/lib/modules/onewire_gpio.ko
-/vendor/lib/modules/qcom_va_minidump.ko:
-/vendor/lib/modules/snd_event_dlkm.ko:
-/vendor/lib/modules/leds-gpio.ko:
-/vendor/lib/modules/phy-qcom-ufs-qmp-v4.ko:
-/vendor/lib/modules/qti_qmi_sensor.ko:
-/vendor/lib/modules/smcinvoke_dlkm.ko: /vendor/lib/modules/qseecom_dlkm.ko
-/vendor/lib/modules/spidev.ko:
-/vendor/lib/modules/qca_cld3_wlan.ko: /vendor/lib/modules/icnss2.ko /vendor/lib/modules/wlan_firmware_service.ko /vendor/lib/modules/cnss_prealloc.ko /vendor/lib/modules/cnss_nl.ko /vendor/lib/modules/cnss_utils.ko /vendor/lib/modules/cfg80211.ko /vendor/lib/modules/qcom_ramdump.ko
-/vendor/lib/modules/qti_battery_debug.ko: /vendor/lib/modules/pmic_glink.ko
-/vendor/lib/modules/wsa881x_analog_dlkm.ko: /vendor/lib/modules/wcd_core_dlkm.ko
-/vendor/lib/modules/cfg80211.ko:
-/vendor/lib/modules/snd-usb-audio-qmi.ko:
-/vendor/lib/modules/lct_tp.ko:
-/vendor/lib/modules/qti_cpufreq_cdev.ko:
-/vendor/lib/modules/bcl_soc.ko:
-/vendor/lib/modules/spf_core_dlkm.ko: /vendor/lib/modules/gpr_dlkm.ko /vendor/lib/modules/snd_event_dlkm.ko /vendor/lib/modules/q6_notifier_dlkm.ko /vendor/lib/modules/q6_pdr_dlkm.ko
-/vendor/lib/modules/cpumaxfreq.ko:
-/vendor/lib/modules/pinctrl-spmi-gpio.ko:
-/vendor/lib/modules/rtc-pm8xxx.ko:
-/vendor/lib/modules/coresight-stm.ko: /vendor/lib/modules/coresight.ko /vendor/lib/modules/stm_core.ko
-/vendor/lib/modules/coresight-hwevent.ko: /vendor/lib/modules/coresight-csr.ko /vendor/lib/modules/coresight.ko
-/vendor/lib/modules/qcom-cpufreq-hw-debug.ko:
-/vendor/lib/modules/dwc3-msm.ko:
-/vendor/lib/modules/qti_userspace_cdev.ko:
-/vendor/lib/modules/cdsp-loader.ko:
-/vendor/lib/modules/qcom_pil_info.ko:
-/vendor/lib/modules/machine_dlkm.ko: /vendor/lib/modules/wcd937x_dlkm.ko /vendor/lib/modules/mbhc_dlkm.ko /vendor/lib/modules/fsa4480-i2c.ko /vendor/lib/modules/ucsi_glink.ko /vendor/lib/modules/sipa_dlkm.ko /vendor/lib/modules/wcd9xxx_dlkm.ko /vendor/lib/modules/audio_prm_dlkm.ko /vendor/lib/modules/aw87xxx_dlkm.ko /vendor/lib/modules/fs1815_dlkm.ko /vendor/lib/modules/wcd_core_dlkm.ko /vendor/lib/modules/bolero_cdc_dlkm.ko /vendor/lib/modules/swr_dlkm.ko /vendor/lib/modules/pmic_glink.ko /vendor/lib/modules/audpkt_ion_dlkm.ko /vendor/lib/modules/spf_core_dlkm.ko /vendor/lib/modules/gpr_dlkm.ko /vendor/lib/modules/snd_event_dlkm.ko /vendor/lib/modules/q6_notifier_dlkm.ko /vendor/lib/modules/q6_pdr_dlkm.ko
-/vendor/lib/modules/hdcp_qseecom_dlkm.ko: /vendor/lib/modules/qseecom_dlkm.ko
-/vendor/lib/modules/msm_drm.ko: /vendor/lib/modules/panel_event_notifier.ko /vendor/lib/modules/qcom_va_minidump.ko
-/vendor/lib/modules/swr_dlkm.ko:
-/vendor/lib/modules/binder_prio.ko:
-/vendor/lib/modules/qcom-pmic-voter.ko:
-/vendor/lib/modules/aw87xxx_dlkm.ko: /vendor/lib/modules/fs1815_dlkm.ko
-/vendor/lib/modules/cpufreq_ondemand.ko:
-/vendor/lib/modules/qpnp-smb5-main.ko:
-/vendor/lib/modules/usb_f_qdss.ko: /vendor/lib/modules/usb_bam.ko /vendor/lib/modules/dwc3-msm.ko /vendor/lib/modules/sps_drv.ko
-/vendor/lib/modules/mi_thermal_interface.ko: /vendor/lib/modules/panel_event_notifier.ko
-/vendor/lib/modules/coresight-tgu.ko: /vendor/lib/modules/coresight.ko
-/vendor/lib/modules/phy-msm-snps-hs.ko:
-/vendor/lib/modules/ipam.ko: /vendor/lib/modules/gsim.ko /vendor/lib/modules/qcom_va_minidump.ko /vendor/lib/modules/ipa_fmwk.ko /vendor/lib/modules/mdt_loader.ko
-/vendor/lib/modules/msm_qmp.ko: /vendor/lib/modules/qcom_aoss.ko
-/vendor/lib/modules/rt_pd_manager.ko: /vendor/lib/modules/tcpc_class.ko /vendor/lib/modules/class-dual-role.ko
-/vendor/lib/modules/msm_gpi.ko:
-/vendor/lib/modules/cnss_nl.ko:
-/vendor/lib/modules/phy-generic.ko:
-/vendor/lib/modules/qrtr-smd.ko:
-/vendor/lib/modules/bt_fm_slim.ko: /vendor/lib/modules/btpower.ko /vendor/lib/modules/cnss_utils.ko
-/vendor/lib/modules/qcom-spmi-adc-tm5.ko: /vendor/lib/modules/qcom-vadc-common.ko
-/vendor/lib/modules/adsp_loader_dlkm.ko: /vendor/lib/modules/spf_core_dlkm.ko /vendor/lib/modules/gpr_dlkm.ko /vendor/lib/modules/snd_event_dlkm.ko /vendor/lib/modules/q6_notifier_dlkm.ko /vendor/lib/modules/q6_pdr_dlkm.ko
-/vendor/lib/modules/coresight-funnel.ko: /vendor/lib/modules/coresight.ko
-/vendor/lib/modules/leds-qti-tri-led.ko: /vendor/lib/modules/pwm-qti-lpg.ko
-/vendor/lib/modules/sps_drv.ko:
-/vendor/lib/modules/coresight-remote-etm.ko: /vendor/lib/modules/coresight.ko
-/vendor/lib/modules/msm_memshare.ko: /vendor/lib/modules/heap_mem_ext_v01.ko
-/vendor/lib/modules/pinctrl_lpi_dlkm.ko: /vendor/lib/modules/spf_core_dlkm.ko /vendor/lib/modules/gpr_dlkm.ko /vendor/lib/modules/snd_event_dlkm.ko /vendor/lib/modules/q6_notifier_dlkm.ko /vendor/lib/modules/q6_pdr_dlkm.ko
-/vendor/lib/modules/qcom-spmi-adc5.ko: /vendor/lib/modules/qcom-vadc-common.ko
-/vendor/lib/modules/xiaomi_touch_game.ko:
-/vendor/lib/modules/qcom-i2c-pmic.ko:
-/vendor/lib/modules/bolero_cdc_dlkm.ko: /vendor/lib/modules/spf_core_dlkm.ko /vendor/lib/modules/gpr_dlkm.ko /vendor/lib/modules/snd_event_dlkm.ko /vendor/lib/modules/q6_notifier_dlkm.ko /vendor/lib/modules/q6_pdr_dlkm.ko
-/vendor/lib/modules/qcrypto-msm_dlkm.ko: /vendor/lib/modules/qce50_dlkm.ko /vendor/lib/modules/sps_drv.ko
-/vendor/lib/modules/phy-qcom-emu.ko:
-/vendor/lib/modules/rmnet_core.ko: /vendor/lib/modules/rmnet_ctl.ko /vendor/lib/modules/ipa_fmwk.ko
-/vendor/lib/modules/ipa_clientsm.ko: /vendor/lib/modules/rndisipam.ko /vendor/lib/modules/ipam.ko /vendor/lib/modules/gsim.ko /vendor/lib/modules/qcom_va_minidump.ko /vendor/lib/modules/ipa_fmwk.ko /vendor/lib/modules/mdt_loader.ko
-/vendor/lib/modules/coresight-cti.ko: /vendor/lib/modules/coresight.ko
-/vendor/lib/modules/wcd9xxx_dlkm.ko: /vendor/lib/modules/audio_prm_dlkm.ko /vendor/lib/modules/spf_core_dlkm.ko /vendor/lib/modules/gpr_dlkm.ko /vendor/lib/modules/snd_event_dlkm.ko /vendor/lib/modules/q6_notifier_dlkm.ko /vendor/lib/modules/q6_pdr_dlkm.ko
-/vendor/lib/modules/f_fs_ipc_log.ko:
-/vendor/lib/modules/thermal_pause.ko:
-/vendor/lib/modules/wlan_firmware_service.ko:
-/vendor/lib/modules/mmrm_test_module.ko: /vendor/lib/modules/msm-mmrm.ko
-/vendor/lib/modules/tx_macro_dlkm.ko: /vendor/lib/modules/swr_ctrl_dlkm.ko /vendor/lib/modules/wcd_core_dlkm.ko /vendor/lib/modules/bolero_cdc_dlkm.ko /vendor/lib/modules/swr_dlkm.ko /vendor/lib/modules/spf_core_dlkm.ko /vendor/lib/modules/gpr_dlkm.ko /vendor/lib/modules/snd_event_dlkm.ko /vendor/lib/modules/q6_notifier_dlkm.ko /vendor/lib/modules/q6_pdr_dlkm.ko
-/vendor/lib/modules/qti_battery_charger.ko: /vendor/lib/modules/panel_event_notifier.ko /vendor/lib/modules/pmic_glink.ko
-/vendor/lib/modules/pinctrl-spmi-mpp.ko:
-/vendor/lib/modules/mi_wmark.ko:
-/vendor/lib/modules/wcd_core_dlkm.ko:
-/vendor/lib/modules/sm5602_fg.ko: /vendor/lib/modules/qcom-pmic-voter.ko
-/vendor/lib/modules/onewire_gpio.ko:
-/vendor/lib/modules/msm_lmh_dcvs.ko:
-/vendor/lib/modules/regulator_cdev.ko:
-/vendor/lib/modules/sc8551_charger.ko:
-/vendor/lib/modules/glink_pkt.ko:
-/vendor/lib/modules/qseecom_dlkm.ko:
-/vendor/lib/modules/memlat.ko: /vendor/lib/modules/qcom-dcvs.ko
-/vendor/lib/modules/radio-i2c-rtc6226-qca.ko:
-/vendor/lib/modules/focaltech_ts_i2c.ko: /vendor/lib/modules/xiaomi_touch_game.ko /vendor/lib/modules/lct_tp.ko /vendor/lib/modules/nopmi-chg.ko /vendor/lib/modules/qcom-pmic-voter.ko /vendor/lib/modules/panel_event_notifier.ko /vendor/lib/modules/xm_adapter_class.ko
-/vendor/lib/modules/cnss_utils.ko:
-/vendor/lib/modules/qcom_q6v5.ko:
-/vendor/lib/modules/pwm-qti-lpg.ko:
-/vendor/lib/modules/msm_sharedmem.ko:
-/vendor/lib/modules/msm-tsens-driver.ko:
-/vendor/lib/modules/stm_console.ko: /vendor/lib/modules/stm_core.ko
-/vendor/lib/modules/ipanetm.ko: /vendor/lib/modules/ipam.ko /vendor/lib/modules/gsim.ko /vendor/lib/modules/qcom_va_minidump.ko /vendor/lib/modules/ipa_fmwk.ko /vendor/lib/modules/mdt_loader.ko
-/vendor/lib/modules/pmic_glink.ko:
+debug-regulator.ko:
+audio_prm_dlkm.ko: spf_core_dlkm.ko gpr_dlkm.ko snd_event_dlkm.ko q6_notifier_dlkm.ko q6_pdr_dlkm.ko pdr_interface.ko rproc_qcom_common.ko qcom_smd.ko qcom_glink_smem.ko qcom_glink.ko qcom_ipc_logging.ko minidump.ko smem.ko qcom_dma_heaps.ko deferred-free-helper.ko msm_dma_iommu_mapping.ko mem_buf_dev.ko gh_mem_notifier.ko gh_rm_heap_manager.ko mem-prot.ko secure_buffer.ko qcom-scm.ko gh_rm_drv.ko gh_dbl.ko gh_msgq.ko gh_arm_drv.ko debug_symbol.ko qcom_pdr_msg.ko qmi_helpers.ko
+miev.ko:
+goodix_fp.ko:
+clk-dummy.ko: clk-qcom.ko icc-clk.ko crm-v2.ko gdsc-regulator.ko debug-regulator.ko proxy-consumer.ko qcom_ipc_logging.ko minidump.ko smem.ko qcom_dma_heaps.ko deferred-free-helper.ko msm_dma_iommu_mapping.ko mem_buf_dev.ko gh_mem_notifier.ko gh_rm_heap_manager.ko mem-prot.ko secure_buffer.ko qcom-scm.ko gh_rm_drv.ko gh_dbl.ko gh_msgq.ko gh_arm_drv.ko debug_symbol.ko
+thunderbolt.ko:
+cpu_phys_log_map.ko:
+icc-clk.ko:
+repeater.ko:
+pmic_glink_altmode.ko: pmic_glink.ko pdr_interface.ko rproc_qcom_common.ko qcom_smd.ko qcom_glink_smem.ko qcom_glink.ko qcom_ipc_logging.ko minidump.ko smem.ko qcom_dma_heaps.ko deferred-free-helper.ko msm_dma_iommu_mapping.ko mem_buf_dev.ko gh_mem_notifier.ko gh_rm_heap_manager.ko mem-prot.ko secure_buffer.ko qcom-scm.ko gh_rm_drv.ko gh_dbl.ko gh_msgq.ko gh_arm_drv.ko debug_symbol.ko qcom_pdr_msg.ko qmi_helpers.ko aux-hpd-bridge.ko
+soc_sleep_stats.ko: smem.ko
+nhc_ipv6.ko: 6lowpan.ko
+slg_verify.ko: battery_auth_class.ko
+cpufreq_userspace.ko:
+ppp_deflate.ko: ppp_generic.ko slhc.ko
+qpnp-power-on.ko:
+smp2p_sleepstate.ko: smem.ko
+qcom_ipc_logging.ko: minidump.ko smem.ko qcom_dma_heaps.ko deferred-free-helper.ko msm_dma_iommu_mapping.ko mem_buf_dev.ko gh_mem_notifier.ko gh_rm_heap_manager.ko mem-prot.ko secure_buffer.ko qcom-scm.ko gh_rm_drv.ko gh_dbl.ko gh_msgq.ko gh_arm_drv.ko debug_symbol.ko
+tipc_diag.ko: tipc.ko
+xm_adapter_class.ko:
+debugcc-khaje.ko: clk-dummy.ko clk-qcom.ko icc-clk.ko crm-v2.ko gdsc-regulator.ko debug-regulator.ko proxy-consumer.ko qcom_ipc_logging.ko minidump.ko smem.ko qcom_dma_heaps.ko deferred-free-helper.ko msm_dma_iommu_mapping.ko mem_buf_dev.ko gh_mem_notifier.ko gh_rm_heap_manager.ko mem-prot.ko secure_buffer.ko qcom-scm.ko gh_rm_drv.ko gh_dbl.ko gh_msgq.ko gh_arm_drv.ko debug_symbol.ko
+qcom_dma_heaps.ko: deferred-free-helper.ko msm_dma_iommu_mapping.ko mem_buf_dev.ko gh_mem_notifier.ko gh_rm_heap_manager.ko mem-prot.ko secure_buffer.ko qcom-scm.ko gh_rm_drv.ko gh_dbl.ko gh_msgq.ko gh_arm_drv.ko
+eud.ko: qcom-scm.ko gh_rm_drv.ko gh_dbl.ko gh_msgq.ko gh_arm_drv.ko
+nhc_udp.ko: 6lowpan.ko
+auth_battery.ko: battery_auth_class.ko
+pps_core.ko:
+qcom-dload-mode.ko: minidump.ko smem.ko qcom_dma_heaps.ko deferred-free-helper.ko msm_dma_iommu_mapping.ko mem_buf_dev.ko gh_mem_notifier.ko gh_rm_heap_manager.ko mem-prot.ko secure_buffer.ko qcom-scm.ko gh_rm_drv.ko gh_dbl.ko gh_msgq.ko gh_arm_drv.ko debug_symbol.ko
+rpm_smd_cooling_device.ko: rpm-smd.ko qcom-mpm.ko
+gcc-khaje.ko: clk-qcom.ko icc-clk.ko crm-v2.ko gdsc-regulator.ko debug-regulator.ko proxy-consumer.ko qcom_ipc_logging.ko minidump.ko smem.ko qcom_dma_heaps.ko deferred-free-helper.ko msm_dma_iommu_mapping.ko mem_buf_dev.ko gh_mem_notifier.ko gh_rm_heap_manager.ko mem-prot.ko secure_buffer.ko qcom-scm.ko gh_rm_drv.ko gh_dbl.ko gh_msgq.ko gh_arm_drv.ko debug_symbol.ko
+mbhc_dlkm.ko: fsa4480_i2c.ko qti-regmap-debugfs.ko
+cpu_hotplug.ko:
+qcom_aoss.ko: qcom_ipc_logging.ko minidump.ko smem.ko qcom_dma_heaps.ko deferred-free-helper.ko msm_dma_iommu_mapping.ko mem_buf_dev.ko gh_mem_notifier.ko gh_rm_heap_manager.ko mem-prot.ko secure_buffer.ko qcom-scm.ko gh_rm_drv.ko gh_dbl.ko gh_msgq.ko gh_arm_drv.ko debug_symbol.ko
+usbserial.ko:
+nhc_hop.ko: 6lowpan.ko
+qcom-reboot-reason.ko:
+rndisipam.ko: ipam.ko ipa_fmwk.ko gsim.ko qcom_iommu_util.ko mdt_loader.ko rproc_qcom_common.ko qcom_smd.ko qcom_glink_smem.ko qcom_glink.ko qcom_ipc_logging.ko minidump.ko smem.ko qcom_dma_heaps.ko deferred-free-helper.ko msm_dma_iommu_mapping.ko mem_buf_dev.ko gh_mem_notifier.ko gh_rm_heap_manager.ko mem-prot.ko secure_buffer.ko qcom-scm.ko gh_rm_drv.ko gh_dbl.ko gh_msgq.ko gh_arm_drv.ko debug_symbol.ko qmi_helpers.ko
+rpm_master_stat.ko:
+slhc.ko:
+virtio_pci_legacy_dev.ko:
+qcom_tsens.ko: qcom_ipc_logging.ko minidump.ko smem.ko qcom_dma_heaps.ko deferred-free-helper.ko msm_dma_iommu_mapping.ko mem_buf_dev.ko gh_mem_notifier.ko gh_rm_heap_manager.ko mem-prot.ko secure_buffer.ko qcom-scm.ko gh_rm_drv.ko gh_dbl.ko gh_msgq.ko gh_arm_drv.ko debug_symbol.ko
+open-dice.ko:
+q6_notifier_dlkm.ko: q6_pdr_dlkm.ko pdr_interface.ko rproc_qcom_common.ko qcom_smd.ko qcom_glink_smem.ko qcom_glink.ko qcom_ipc_logging.ko minidump.ko smem.ko qcom_dma_heaps.ko deferred-free-helper.ko msm_dma_iommu_mapping.ko mem_buf_dev.ko gh_mem_notifier.ko gh_rm_heap_manager.ko mem-prot.ko secure_buffer.ko qcom-scm.ko gh_rm_drv.ko gh_dbl.ko gh_msgq.ko gh_arm_drv.ko debug_symbol.ko qcom_pdr_msg.ko qmi_helpers.ko
+sc8541_charger.ko:
+tcpc_rt1711h.ko: tcpc_class.ko class-dual-role.ko
+synaptics_tcm_ts.ko: panel_event_notifier.ko
+ftdi_sio.ko: usbserial.ko
+cdc_ncm.ko: cdc_ether.ko usbnet.ko mii.ko
+ppp_generic.ko: slhc.ko
+gh_rm_heap_manager.ko: mem-prot.ko qcom-scm.ko gh_rm_drv.ko gh_dbl.ko gh_msgq.ko gh_arm_drv.ko
+can-bcm.ko: can.ko
+lct_audio_info_dlkm.ko:
+xm_smart_chg.ko: miev.ko mi_thermal_interface.ko qpnp-smb5-main.ko usbpd.ko qcom-pmic-voter.ko panel_event_notifier.ko qcom_ipc_logging.ko minidump.ko smem.ko qcom_dma_heaps.ko deferred-free-helper.ko msm_dma_iommu_mapping.ko mem_buf_dev.ko gh_mem_notifier.ko gh_rm_heap_manager.ko mem-prot.ko secure_buffer.ko qcom-scm.ko gh_rm_drv.ko gh_dbl.ko gh_msgq.ko gh_arm_drv.ko debug_symbol.ko
+leds-qpnp-vibrator-ldo.ko:
+qcom-apcs-ipc-mailbox.ko:
+clk-qcom.ko: icc-clk.ko crm-v2.ko gdsc-regulator.ko debug-regulator.ko proxy-consumer.ko qcom_ipc_logging.ko minidump.ko smem.ko qcom_dma_heaps.ko deferred-free-helper.ko msm_dma_iommu_mapping.ko mem_buf_dev.ko gh_mem_notifier.ko gh_rm_heap_manager.ko mem-prot.ko secure_buffer.ko qcom-scm.ko gh_rm_drv.ko gh_dbl.ko gh_msgq.ko gh_arm_drv.ko debug_symbol.ko
+bam_dma.ko: qcom_ipc_logging.ko minidump.ko smem.ko qcom_dma_heaps.ko deferred-free-helper.ko msm_dma_iommu_mapping.ko mem_buf_dev.ko gh_mem_notifier.ko gh_rm_heap_manager.ko mem-prot.ko secure_buffer.ko qcom-scm.ko gh_rm_drv.ko gh_dbl.ko gh_msgq.ko gh_arm_drv.ko debug_symbol.ko
+qfprom-sys.ko:
+qnoc-sm6115.ko: icc-smd-rpm.ko smd-rpm.ko
+leds-qti-flash.ko:
+perf_helper.ko:
+qcom-qpnp-qg.ko: qcom-pmic-voter.ko
+gh_dbl.ko:
+industrialio-buffer-cb.ko:
+icc-debug.ko:
+hidp.ko: bluetooth.ko rfkill.ko
+mem_buf_msgq.ko: mem_buf_dev.ko gh_mem_notifier.ko gh_rm_heap_manager.ko mem-prot.ko secure_buffer.ko qcom-scm.ko gh_rm_drv.ko gh_dbl.ko gh_msgq.ko gh_arm_drv.ko
+qcom_ramdump.ko:
+msm-mmrm.ko: clk-qcom.ko icc-clk.ko crm-v2.ko gdsc-regulator.ko debug-regulator.ko proxy-consumer.ko qcom_ipc_logging.ko minidump.ko smem.ko qcom_dma_heaps.ko deferred-free-helper.ko msm_dma_iommu_mapping.ko mem_buf_dev.ko gh_mem_notifier.ko gh_rm_heap_manager.ko mem-prot.ko secure_buffer.ko qcom-scm.ko gh_rm_drv.ko gh_dbl.ko gh_msgq.ko gh_arm_drv.ko debug_symbol.ko
+platform_dlkm.ko:
+rtl8150.ko:
+audio_pkt_dlkm.ko: audpkt_ion_dlkm.ko spf_core_dlkm.ko gpr_dlkm.ko snd_event_dlkm.ko q6_notifier_dlkm.ko q6_pdr_dlkm.ko pdr_interface.ko rproc_qcom_common.ko qcom_smd.ko qcom_glink_smem.ko qcom_glink.ko qcom_ipc_logging.ko minidump.ko smem.ko qcom_dma_heaps.ko deferred-free-helper.ko msm_dma_iommu_mapping.ko mem_buf_dev.ko gh_mem_notifier.ko gh_rm_heap_manager.ko mem-prot.ko secure_buffer.ko qcom-scm.ko gh_rm_drv.ko gh_dbl.ko gh_msgq.ko gh_arm_drv.ko debug_symbol.ko qcom_pdr_msg.ko qmi_helpers.ko
+l2tp_core.ko:
+lmh_cpu_vdd_cdev.ko:
+proxy-consumer.ko:
+msm_sysstats.ko: qcom_dma_heaps.ko deferred-free-helper.ko msm_dma_iommu_mapping.ko mem_buf_dev.ko gh_mem_notifier.ko gh_rm_heap_manager.ko mem-prot.ko secure_buffer.ko qcom-scm.ko gh_rm_drv.ko gh_dbl.ko gh_msgq.ko gh_arm_drv.ko
+msm_video.ko: mdt_loader.ko msm-mmrm.ko clk-qcom.ko icc-clk.ko crm-v2.ko gdsc-regulator.ko debug-regulator.ko proxy-consumer.ko qcom_ipc_logging.ko minidump.ko smem.ko qcom_dma_heaps.ko deferred-free-helper.ko msm_dma_iommu_mapping.ko mem_buf_dev.ko gh_mem_notifier.ko gh_rm_heap_manager.ko mem-prot.ko secure_buffer.ko qcom-scm.ko gh_rm_drv.ko gh_dbl.ko gh_msgq.ko gh_arm_drv.ko debug_symbol.ko
+qcom_q6v5_pas.ko: qcom_pil_info.ko qcom_ramdump.ko qcom_q6v5.ko qcom_aoss.ko qcom_sysmon.ko mdt_loader.ko rproc_qcom_common.ko qcom_smd.ko qcom_glink_smem.ko qcom_glink.ko qcom_ipc_logging.ko minidump.ko smem.ko qcom_dma_heaps.ko deferred-free-helper.ko msm_dma_iommu_mapping.ko mem_buf_dev.ko gh_mem_notifier.ko gh_rm_heap_manager.ko mem-prot.ko secure_buffer.ko qcom-scm.ko gh_rm_drv.ko gh_dbl.ko gh_msgq.ko gh_arm_drv.ko debug_symbol.ko qmi_helpers.ko
+cnss_prealloc.ko:
+fpc1020_platform_tee.ko:
+cp_qc30.ko: qcom-pmic-voter.ko
+sapphire_reboot_reason.ko: qpnp-power-on.ko
+spi-msm-geni.ko: qcom_ipc_logging.ko minidump.ko smem.ko qcom_dma_heaps.ko deferred-free-helper.ko msm_dma_iommu_mapping.ko mem_buf_dev.ko gh_mem_notifier.ko gh_rm_heap_manager.ko mem-prot.ko secure_buffer.ko qcom-scm.ko gh_rm_drv.ko gh_dbl.ko gh_msgq.ko gh_arm_drv.ko debug_symbol.ko
+swr_ctrl_dlkm.ko: swr_dlkm.ko spf_core_dlkm.ko gpr_dlkm.ko snd_event_dlkm.ko q6_notifier_dlkm.ko q6_pdr_dlkm.ko pdr_interface.ko rproc_qcom_common.ko qcom_smd.ko qcom_glink_smem.ko qcom_glink.ko qcom_ipc_logging.ko minidump.ko smem.ko qcom_dma_heaps.ko deferred-free-helper.ko msm_dma_iommu_mapping.ko mem_buf_dev.ko gh_mem_notifier.ko gh_rm_heap_manager.ko mem-prot.ko secure_buffer.ko qcom-scm.ko gh_rm_drv.ko gh_dbl.ko gh_msgq.ko gh_arm_drv.ko debug_symbol.ko qcom_pdr_msg.ko qmi_helpers.ko
+ant_check.ko:
+qcom_cpu_vendor_hooks.ko: debug_symbol.ko
+minidump.ko: smem.ko qcom_dma_heaps.ko deferred-free-helper.ko msm_dma_iommu_mapping.ko mem_buf_dev.ko gh_mem_notifier.ko gh_rm_heap_manager.ko mem-prot.ko secure_buffer.ko qcom-scm.ko gh_rm_drv.ko gh_dbl.ko gh_msgq.ko gh_arm_drv.ko debug_symbol.ko
+r8152.ko: mii.ko
+qti_qmi_cdev.ko: qmi_helpers.ko
+rq_stats.ko:
+iommu-logger.ko:
+msm_geni_serial.ko: qcom_ipc_logging.ko minidump.ko smem.ko qcom_dma_heaps.ko deferred-free-helper.ko msm_dma_iommu_mapping.ko mem_buf_dev.ko gh_mem_notifier.ko gh_rm_heap_manager.ko mem-prot.ko secure_buffer.ko qcom-scm.ko gh_rm_drv.ko gh_dbl.ko gh_msgq.ko gh_arm_drv.ko debug_symbol.ko
+nhc_routing.ko: 6lowpan.ko
+nopmi-chg.ko: xm_adapter_class.ko qcom-pmic-voter.ko
+phy-msm-ssusb-qmp.ko:
+crm-v2.ko: qcom_ipc_logging.ko minidump.ko smem.ko qcom_dma_heaps.ko deferred-free-helper.ko msm_dma_iommu_mapping.ko mem_buf_dev.ko gh_mem_notifier.ko gh_rm_heap_manager.ko mem-prot.ko secure_buffer.ko qcom-scm.ko gh_rm_drv.ko gh_dbl.ko gh_msgq.ko gh_arm_drv.ko debug_symbol.ko
+dwc_pcie_pmu.ko:
+mem-offline.ko: qcom_aoss.ko qcom_ipc_logging.ko minidump.ko smem.ko qcom_dma_heaps.ko deferred-free-helper.ko msm_dma_iommu_mapping.ko mem_buf_dev.ko gh_mem_notifier.ko gh_rm_heap_manager.ko mem-prot.ko secure_buffer.ko qcom-scm.ko gh_rm_drv.ko gh_dbl.ko gh_msgq.ko gh_arm_drv.ko debug_symbol.ko
+qnoc-qos-rpm.ko:
+msm_kgsl.ko: qcom_iommu_util.ko socinfo.ko mdt_loader.ko clk-qcom.ko icc-clk.ko crm-v2.ko gdsc-regulator.ko debug-regulator.ko proxy-consumer.ko qcom_ipc_logging.ko minidump.ko smem.ko qcom_dma_heaps.ko deferred-free-helper.ko msm_dma_iommu_mapping.ko mem_buf_dev.ko gh_mem_notifier.ko gh_rm_heap_manager.ko mem-prot.ko secure_buffer.ko qcom-scm.ko gh_rm_drv.ko gh_dbl.ko gh_msgq.ko gh_arm_drv.ko debug_symbol.ko
+qcom-pmu-lib.ko: qcom_llcc_pmu.ko qcom_scmi_client.ko
+usbpd.ko: qcom_ipc_logging.ko minidump.ko smem.ko qcom_dma_heaps.ko deferred-free-helper.ko msm_dma_iommu_mapping.ko mem_buf_dev.ko gh_mem_notifier.ko gh_rm_heap_manager.ko mem-prot.ko secure_buffer.ko qcom-scm.ko gh_rm_drv.ko gh_dbl.ko gh_msgq.ko gh_arm_drv.ko debug_symbol.ko
+bluetooth.ko: rfkill.ko
+aux-hpd-bridge.ko:
+reboot-mode.ko:
+cx_ipeak_cdev.ko:
+qcom_lpm.ko:
+nhc_mobility.ko: 6lowpan.ko
+qcom-mpm.ko:
+gpr_dlkm.ko: snd_event_dlkm.ko q6_notifier_dlkm.ko q6_pdr_dlkm.ko pdr_interface.ko rproc_qcom_common.ko qcom_smd.ko qcom_glink_smem.ko qcom_glink.ko qcom_ipc_logging.ko minidump.ko smem.ko qcom_dma_heaps.ko deferred-free-helper.ko msm_dma_iommu_mapping.ko mem_buf_dev.ko gh_mem_notifier.ko gh_rm_heap_manager.ko mem-prot.ko secure_buffer.ko qcom-scm.ko gh_rm_drv.ko gh_dbl.ko gh_msgq.ko gh_arm_drv.ko debug_symbol.ko qcom_pdr_msg.ko qmi_helpers.ko
+asix.ko: usbnet.ko mii.ko
+serial_num.ko:
+qcom-cpufreq-hw.ko:
+msm_performance.ko:
+qcom_glink_smem.ko: qcom_glink.ko qcom_ipc_logging.ko minidump.ko smem.ko qcom_dma_heaps.ko deferred-free-helper.ko msm_dma_iommu_mapping.ko mem_buf_dev.ko gh_mem_notifier.ko gh_rm_heap_manager.ko mem-prot.ko secure_buffer.ko qcom-scm.ko gh_rm_drv.ko gh_dbl.ko gh_msgq.ko gh_arm_drv.ko debug_symbol.ko
+icc-smd-rpm.ko: smd-rpm.ko
+wcd937x_slave_dlkm.ko: swr_dlkm.ko
+qcom_glink.ko: qcom_ipc_logging.ko minidump.ko smem.ko qcom_dma_heaps.ko deferred-free-helper.ko msm_dma_iommu_mapping.ko mem_buf_dev.ko gh_mem_notifier.ko gh_rm_heap_manager.ko mem-prot.ko secure_buffer.ko qcom-scm.ko gh_rm_drv.ko gh_dbl.ko gh_msgq.ko gh_arm_drv.ko debug_symbol.ko
+simtray.ko:
+virtio_blk.ko:
+mtdoops.ko: mtd.ko
+qcom-scm.ko: gh_rm_drv.ko gh_dbl.ko gh_msgq.ko gh_arm_drv.ko
+qcom_smd.ko: smem.ko
+qmi_helpers.ko:
+ehset.ko:
+can-dev.ko:
+rfkill.ko:
+msm_dma_iommu_mapping.ko:
+ptp.ko: pps_core.ko
+fs1815_dlkm.ko: lct_audio_info_dlkm.ko
+dispcc-khaje.ko: clk-qcom.ko icc-clk.ko crm-v2.ko gdsc-regulator.ko debug-regulator.ko proxy-consumer.ko qcom_ipc_logging.ko minidump.ko smem.ko qcom_dma_heaps.ko deferred-free-helper.ko msm_dma_iommu_mapping.ko mem_buf_dev.ko gh_mem_notifier.ko gh_rm_heap_manager.ko mem-prot.ko secure_buffer.ko qcom-scm.ko gh_rm_drv.ko gh_dbl.ko gh_msgq.ko gh_arm_drv.ko debug_symbol.ko
+frpc-adsprpc.ko: qcom_ramdump.ko pdr_interface.ko rproc_qcom_common.ko qcom_smd.ko qcom_glink_smem.ko qcom_glink.ko qcom_ipc_logging.ko minidump.ko smem.ko qcom_dma_heaps.ko deferred-free-helper.ko msm_dma_iommu_mapping.ko mem_buf_dev.ko gh_mem_notifier.ko gh_rm_heap_manager.ko mem-prot.ko secure_buffer.ko qcom-scm.ko gh_rm_drv.ko gh_dbl.ko gh_msgq.ko gh_arm_drv.ko debug_symbol.ko qcom_pdr_msg.ko qmi_helpers.ko
+rpm-smd.ko: qcom-mpm.ko
+8021q.ko:
+qcom-pon.ko: reboot-mode.ko
+qcom_wdt_core.ko: qcom_sdei.ko minidump.ko smem.ko qcom_dma_heaps.ko deferred-free-helper.ko msm_dma_iommu_mapping.ko mem_buf_dev.ko gh_mem_notifier.ko gh_rm_heap_manager.ko mem-prot.ko secure_buffer.ko qcom-scm.ko gh_rm_drv.ko gh_dbl.ko gh_msgq.ko gh_arm_drv.ko debug_symbol.ko
+mdt_loader.ko: qcom-scm.ko gh_rm_drv.ko gh_dbl.ko gh_msgq.ko gh_arm_drv.ko
+ppp_mppe.ko: libarc4.ko ppp_generic.ko slhc.ko
+qti_devfreq_cdev.ko:
+redriver.ko:
+q6_pdr_dlkm.ko: pdr_interface.ko rproc_qcom_common.ko qcom_smd.ko qcom_glink_smem.ko qcom_glink.ko qcom_ipc_logging.ko minidump.ko smem.ko qcom_dma_heaps.ko deferred-free-helper.ko msm_dma_iommu_mapping.ko mem_buf_dev.ko gh_mem_notifier.ko gh_rm_heap_manager.ko mem-prot.ko secure_buffer.ko qcom-scm.ko gh_rm_drv.ko gh_dbl.ko gh_msgq.ko gh_arm_drv.ko debug_symbol.ko qcom_pdr_msg.ko qmi_helpers.ko
+qcom_pdr_msg.ko: qmi_helpers.ko
+xm_pd_adapter.ko: xm_adapter_class.ko tcpc_class.ko class-dual-role.ko
+camera.ko: leds-qti-flash.ko mem_buf_dev.ko gh_mem_notifier.ko gh_rm_heap_manager.ko mem-prot.ko secure_buffer.ko qcom-scm.ko gh_rm_drv.ko gh_dbl.ko gh_msgq.ko gh_arm_drv.ko
+qpnp-pdphy.ko: usbpd.ko qcom_ipc_logging.ko minidump.ko smem.ko qcom_dma_heaps.ko deferred-free-helper.ko msm_dma_iommu_mapping.ko mem_buf_dev.ko gh_mem_notifier.ko gh_rm_heap_manager.ko mem-prot.ko secure_buffer.ko qcom-scm.ko gh_rm_drv.ko gh_dbl.ko gh_msgq.ko gh_arm_drv.ko debug_symbol.ko
+stm_nfc_i2c.ko:
+qcom-dcvs.ko:
+qti-regmap-debugfs.ko:
+gh_msgq.ko:
+refgen.ko: debug-regulator.ko proxy-consumer.ko
+rproc_qcom_common.ko: qcom_smd.ko qcom_glink_smem.ko qcom_glink.ko qcom_ipc_logging.ko minidump.ko smem.ko qcom_dma_heaps.ko deferred-free-helper.ko msm_dma_iommu_mapping.ko mem_buf_dev.ko gh_mem_notifier.ko gh_rm_heap_manager.ko mem-prot.ko secure_buffer.ko qcom-scm.ko gh_rm_drv.ko gh_dbl.ko gh_msgq.ko gh_arm_drv.ko debug_symbol.ko
+stub_dlkm.ko:
+qcom_sdei.ko:
+rmnet_ctl.ko: qcom_ipc_logging.ko minidump.ko smem.ko qcom_dma_heaps.ko deferred-free-helper.ko msm_dma_iommu_mapping.ko mem_buf_dev.ko gh_mem_notifier.ko gh_rm_heap_manager.ko mem-prot.ko secure_buffer.ko qcom-scm.ko gh_rm_drv.ko gh_dbl.ko gh_msgq.ko gh_arm_drv.ko debug_symbol.ko
+cctrng.ko:
+mem_buf.ko: mem_buf_msgq.ko mem_buf_dev.ko gh_mem_notifier.ko gh_rm_heap_manager.ko mem-prot.ko secure_buffer.ko qcom-scm.ko gh_rm_drv.ko gh_dbl.ko gh_msgq.ko gh_arm_drv.ko
+bcl_pmic5.ko: qcom_ipc_logging.ko minidump.ko smem.ko qcom_dma_heaps.ko deferred-free-helper.ko msm_dma_iommu_mapping.ko mem_buf_dev.ko gh_mem_notifier.ko gh_rm_heap_manager.ko mem-prot.ko secure_buffer.ko qcom-scm.ko gh_rm_drv.ko gh_dbl.ko gh_msgq.ko gh_arm_drv.ko debug_symbol.ko
+netfs.ko:
+regmap-raw-ram.ko:
+mtd_blkdevs.ko: mtd.ko
+class-dual-role.ko:
+icnss2.ko: wlan_firmware_service.ko cnss_prealloc.ko socinfo.ko qcom_ramdump.ko qcom_aoss.ko pdr_interface.ko rproc_qcom_common.ko qcom_smd.ko qcom_glink_smem.ko qcom_glink.ko qcom_ipc_logging.ko minidump.ko smem.ko qcom_dma_heaps.ko deferred-free-helper.ko msm_dma_iommu_mapping.ko mem_buf_dev.ko gh_mem_notifier.ko gh_rm_heap_manager.ko mem-prot.ko secure_buffer.ko qcom-scm.ko gh_rm_drv.ko gh_dbl.ko gh_msgq.ko gh_arm_drv.ko debug_symbol.ko qcom_pdr_msg.ko qmi_helpers.ko
+gh_arm_drv.ko:
+qcom_ice.ko: qcom-scm.ko gh_rm_drv.ko gh_dbl.ko gh_msgq.ko gh_arm_drv.ko
+ds28e30_verify.ko: battery_auth_class.ko
+debug_symbol.ko:
+heap_mem_ext_v01.ko: qmi_helpers.ko
+nhc_fragment.ko: 6lowpan.ko
+6lowpan.ko:
+qcom_sysmon.ko: rproc_qcom_common.ko qcom_smd.ko qcom_glink_smem.ko qcom_glink.ko qcom_ipc_logging.ko minidump.ko smem.ko qcom_dma_heaps.ko deferred-free-helper.ko msm_dma_iommu_mapping.ko mem_buf_dev.ko gh_mem_notifier.ko gh_rm_heap_manager.ko mem-prot.ko secure_buffer.ko qcom-scm.ko gh_rm_drv.ko gh_dbl.ko gh_msgq.ko gh_arm_drv.ko debug_symbol.ko qmi_helpers.ko
+cdc_eem.ko: usbnet.ko mii.ko
+ln8000_charger.ko:
+ucsi_glink.ko: pmic_glink.ko pdr_interface.ko rproc_qcom_common.ko qcom_smd.ko qcom_glink_smem.ko qcom_glink.ko qcom_ipc_logging.ko minidump.ko smem.ko qcom_dma_heaps.ko deferred-free-helper.ko msm_dma_iommu_mapping.ko mem_buf_dev.ko gh_mem_notifier.ko gh_rm_heap_manager.ko mem-prot.ko secure_buffer.ko qcom-scm.ko gh_rm_drv.ko gh_dbl.ko gh_msgq.ko gh_arm_drv.ko debug_symbol.ko qcom_pdr_msg.ko qmi_helpers.ko
+bwmon.ko: qcom-dcvs.ko
+9pnet_fd.ko: 9pnet.ko netfs.ko
+xiaomi_touch.ko:
+virtio_console.ko:
+qrtr.ko:
+gsim.ko: qcom_ipc_logging.ko minidump.ko smem.ko qcom_dma_heaps.ko deferred-free-helper.ko msm_dma_iommu_mapping.ko mem_buf_dev.ko gh_mem_notifier.ko gh_rm_heap_manager.ko mem-prot.ko secure_buffer.ko qcom-scm.ko gh_rm_drv.ko gh_dbl.ko gh_msgq.ko gh_arm_drv.ko debug_symbol.ko
+rx_macro_dlkm.ko: swr_ctrl_dlkm.ko wcd_core_dlkm.ko pinctrl-msm.ko bolero_cdc_dlkm.ko qti-regmap-debugfs.ko swr_dlkm.ko spf_core_dlkm.ko gpr_dlkm.ko snd_event_dlkm.ko q6_notifier_dlkm.ko q6_pdr_dlkm.ko pdr_interface.ko rproc_qcom_common.ko qcom_smd.ko qcom_glink_smem.ko qcom_glink.ko qcom_ipc_logging.ko minidump.ko smem.ko qcom_dma_heaps.ko deferred-free-helper.ko msm_dma_iommu_mapping.ko mem_buf_dev.ko gh_mem_notifier.ko gh_rm_heap_manager.ko mem-prot.ko secure_buffer.ko qcom-scm.ko gh_rm_drv.ko gh_dbl.ko gh_msgq.ko gh_arm_drv.ko debug_symbol.ko qcom_pdr_msg.ko qmi_helpers.ko
+gh_mem_notifier.ko: gh_rm_drv.ko gh_dbl.ko gh_msgq.ko gh_arm_drv.ko
+qcom_hwspinlock.ko:
+wcd937x_dlkm.ko: mbhc_dlkm.ko fsa4480_i2c.ko wcd9xxx_dlkm.ko audio_prm_dlkm.ko aw87xxx_dlkm.ko fs1815_dlkm.ko lct_audio_info_dlkm.ko wcd_core_dlkm.ko pinctrl-msm.ko qti-regmap-debugfs.ko swr_dlkm.ko spf_core_dlkm.ko gpr_dlkm.ko snd_event_dlkm.ko q6_notifier_dlkm.ko q6_pdr_dlkm.ko pdr_interface.ko rproc_qcom_common.ko qcom_smd.ko qcom_glink_smem.ko qcom_glink.ko qcom_ipc_logging.ko minidump.ko smem.ko qcom_dma_heaps.ko deferred-free-helper.ko msm_dma_iommu_mapping.ko mem_buf_dev.ko gh_mem_notifier.ko gh_rm_heap_manager.ko mem-prot.ko secure_buffer.ko qcom-scm.ko gh_rm_drv.ko gh_dbl.ko gh_msgq.ko gh_arm_drv.ko debug_symbol.ko qcom_pdr_msg.ko qmi_helpers.ko
+pd_policy_manager.ko: usbpd.ko qcom-pmic-voter.ko qcom_ipc_logging.ko minidump.ko smem.ko qcom_dma_heaps.ko deferred-free-helper.ko msm_dma_iommu_mapping.ko mem_buf_dev.ko gh_mem_notifier.ko gh_rm_heap_manager.ko mem-prot.ko secure_buffer.ko qcom-scm.ko gh_rm_drv.ko gh_dbl.ko gh_msgq.ko gh_arm_drv.ko debug_symbol.ko
+mac802154.ko: crc-ccitt.ko ieee802154.ko
+bq2589x_charger.ko: qcom-pmic-voter.ko tcpc_class.ko class-dual-role.ko
+cdc_ether.ko: usbnet.ko mii.ko
+fsa4480_i2c.ko: qti-regmap-debugfs.ko
+qcom_pd_mapper.ko: qcom_pdr_msg.ko qmi_helpers.ko
+usbnet.ko: mii.ko
+mi_memory.ko:
+libarc4.ko:
+ipa_fmwk.ko:
+i2c-msm-geni.ko: msm_gpi.ko qcom_ipc_logging.ko minidump.ko smem.ko qcom_dma_heaps.ko deferred-free-helper.ko msm_dma_iommu_mapping.ko mem_buf_dev.ko gh_mem_notifier.ko gh_rm_heap_manager.ko mem-prot.ko secure_buffer.ko qcom-scm.ko gh_rm_drv.ko gh_dbl.ko gh_msgq.ko gh_arm_drv.ko debug_symbol.ko
+vmw_vsock_virtio_transport.ko:
+ashmem.ko:
+memory_dump_v2.ko: minidump.ko smem.ko qcom_dma_heaps.ko deferred-free-helper.ko msm_dma_iommu_mapping.ko mem_buf_dev.ko gh_mem_notifier.ko gh_rm_heap_manager.ko mem-prot.ko secure_buffer.ko qcom-scm.ko gh_rm_drv.ko gh_dbl.ko gh_msgq.ko gh_arm_drv.ko debug_symbol.ko
+ofpart.ko: mtd.ko
+qrng_dlkm.ko:
+q6_dlkm.ko:
+r8153_ecm.ko: r8152.ko cdc_ether.ko usbnet.ko mii.ko
+nhc_dest.ko: 6lowpan.ko
+qcom_iommu_util.ko: qcom-scm.ko gh_rm_drv.ko gh_dbl.ko gh_msgq.ko gh_arm_drv.ko
+btqca.ko: bluetooth.ko rfkill.ko
+ieee802154_socket.ko: ieee802154.ko
+pinctrl-bengal.ko: pinctrl-msm.ko qcom-scm.ko gh_rm_drv.ko gh_dbl.ko gh_msgq.ko gh_arm_drv.ko
+hci_uart.ko: btqca.ko pwrseq-core.ko btbcm.ko bluetooth.ko rfkill.ko
+panel_event_notifier.ko:
+aqc111.ko: usbnet.ko mii.ko
+kheaders.ko:
+usbmon.ko:
+tcpc_class.ko: class-dual-role.ko
+cx_ipeak.ko:
+qcom-spmi-temp-alarm.ko:
+smem.ko:
+gpucc-khaje.ko: clk-qcom.ko icc-clk.ko crm-v2.ko gdsc-regulator.ko debug-regulator.ko proxy-consumer.ko qcom_ipc_logging.ko minidump.ko smem.ko qcom_dma_heaps.ko deferred-free-helper.ko msm_dma_iommu_mapping.ko mem_buf_dev.ko gh_mem_notifier.ko gh_rm_heap_manager.ko mem-prot.ko secure_buffer.ko qcom-scm.ko gh_rm_drv.ko gh_dbl.ko gh_msgq.ko gh_arm_drv.ko debug_symbol.ko
+btpower.ko: cnss_utils.ko rfkill.ko
+qcom_soc_wdt.ko: qcom_wdt_core.ko qcom_sdei.ko minidump.ko smem.ko qcom_dma_heaps.ko deferred-free-helper.ko msm_dma_iommu_mapping.ko mem_buf_dev.ko gh_mem_notifier.ko gh_rm_heap_manager.ko mem-prot.ko secure_buffer.ko qcom-scm.ko gh_rm_drv.ko gh_dbl.ko gh_msgq.ko gh_arm_drv.ko debug_symbol.ko
+leds-qpnp-vibrator-ldo-tz.ko:
+icc-rpm.ko: rpm-smd.ko qcom-mpm.ko
+nt36xxx-i2c.ko: panel_event_notifier.ko
+tz_log_dlkm.ko: qcom-scm.ko gh_rm_drv.ko gh_dbl.ko gh_msgq.ko gh_arm_drv.ko
+gnss.ko:
+pptp.ko: pppox.ko ppp_generic.ko slhc.ko
+tipc.ko:
+va_macro_dlkm.ko: swr_ctrl_dlkm.ko wcd_core_dlkm.ko pinctrl-msm.ko bolero_cdc_dlkm.ko qti-regmap-debugfs.ko swr_dlkm.ko spf_core_dlkm.ko gpr_dlkm.ko snd_event_dlkm.ko q6_notifier_dlkm.ko q6_pdr_dlkm.ko pdr_interface.ko rproc_qcom_common.ko qcom_smd.ko qcom_glink_smem.ko qcom_glink.ko qcom_ipc_logging.ko minidump.ko smem.ko qcom_dma_heaps.ko deferred-free-helper.ko msm_dma_iommu_mapping.ko mem_buf_dev.ko gh_mem_notifier.ko gh_rm_heap_manager.ko mem-prot.ko secure_buffer.ko qcom-scm.ko gh_rm_drv.ko gh_dbl.ko gh_msgq.ko gh_arm_drv.ko debug_symbol.ko qcom_pdr_msg.ko qmi_helpers.ko
+ieee802154.ko:
+rmnet_wlan.ko: rmnet_core.ko rmnet_ctl.ko qcom_ipc_logging.ko minidump.ko smem.ko qcom_dma_heaps.ko deferred-free-helper.ko msm_dma_iommu_mapping.ko mem_buf_dev.ko gh_mem_notifier.ko gh_rm_heap_manager.ko mem-prot.ko secure_buffer.ko qcom-scm.ko gh_rm_drv.ko gh_dbl.ko gh_msgq.ko gh_arm_drv.ko debug_symbol.ko qmi_helpers.ko
+zsmalloc.ko:
+xiaomi_fp.ko: panel_event_notifier.ko
+mem-prot.ko: qcom-scm.ko gh_rm_drv.ko gh_dbl.ko gh_msgq.ko gh_arm_drv.ko
+qti_pmic_glink.ko: pdr_interface.ko rproc_qcom_common.ko qcom_smd.ko qcom_glink_smem.ko qcom_glink.ko qcom_ipc_logging.ko minidump.ko smem.ko qcom_dma_heaps.ko deferred-free-helper.ko msm_dma_iommu_mapping.ko mem_buf_dev.ko gh_mem_notifier.ko gh_rm_heap_manager.ko mem-prot.ko secure_buffer.ko qcom-scm.ko gh_rm_drv.ko gh_dbl.ko gh_msgq.ko gh_arm_drv.ko debug_symbol.ko qcom_pdr_msg.ko qmi_helpers.ko
+ddr_cdev.ko:
+mtd.ko:
+can.ko:
+qcom-vadc-common.ko:
+audpkt_ion_dlkm.ko: qcom-scm.ko gh_rm_drv.ko gh_dbl.ko gh_msgq.ko gh_arm_drv.ko
+batt-ds28e16.ko: onewire_gpio.ko
+qcom_glink_rpm.ko: qcom_glink.ko qcom_ipc_logging.ko minidump.ko smem.ko qcom_dma_heaps.ko deferred-free-helper.ko msm_dma_iommu_mapping.ko mem_buf_dev.ko gh_mem_notifier.ko gh_rm_heap_manager.ko mem-prot.ko secure_buffer.ko qcom-scm.ko gh_rm_drv.ko gh_dbl.ko gh_msgq.ko gh_arm_drv.ko debug_symbol.ko
+snd_event_dlkm.ko:
+leds-gpio.ko:
+qcom_logbuf_vendor_hooks.ko: minidump.ko smem.ko qcom_dma_heaps.ko deferred-free-helper.ko msm_dma_iommu_mapping.ko mem_buf_dev.ko gh_mem_notifier.ko gh_rm_heap_manager.ko mem-prot.ko secure_buffer.ko qcom-scm.ko gh_rm_drv.ko gh_dbl.ko gh_msgq.ko gh_arm_drv.ko debug_symbol.ko
+virtio_pci.ko: virtio_pci_legacy_dev.ko virtio_pci_modern_dev.ko
+chipreg.ko:
+pinctrl-khaje.ko: pinctrl-msm.ko qcom-scm.ko gh_rm_drv.ko gh_dbl.ko gh_msgq.ko gh_arm_drv.ko
+qti_qmi_sensor.ko: qmi_helpers.ko
+smcinvoke_dlkm.ko: qseecom_dlkm.ko mem_buf_dev.ko gh_mem_notifier.ko gh_rm_heap_manager.ko mem-prot.ko secure_buffer.ko qcom-scm.ko gh_rm_drv.ko gh_dbl.ko gh_msgq.ko gh_arm_drv.ko
+smp2p.ko: qcom_ipc_logging.ko minidump.ko smem.ko qcom_dma_heaps.ko deferred-free-helper.ko msm_dma_iommu_mapping.ko mem_buf_dev.ko gh_mem_notifier.ko gh_rm_heap_manager.ko mem-prot.ko secure_buffer.ko qcom-scm.ko gh_rm_drv.ko gh_dbl.ko gh_msgq.ko gh_arm_drv.ko debug_symbol.ko
+spidev.ko:
+stick_verify.ko: battery_auth_class.ko
+phy-qcom-ufs.ko:
+qca_cld3_wlan.ko: icnss2.ko wlan_firmware_service.ko cnss_prealloc.ko cfg80211.ko socinfo.ko qcom_ramdump.ko qcom_aoss.ko rfkill.ko pdr_interface.ko rproc_qcom_common.ko qcom_smd.ko qcom_glink_smem.ko qcom_glink.ko qcom_ipc_logging.ko minidump.ko smem.ko qcom_dma_heaps.ko deferred-free-helper.ko msm_dma_iommu_mapping.ko mem_buf_dev.ko gh_mem_notifier.ko gh_rm_heap_manager.ko mem-prot.ko secure_buffer.ko qcom-scm.ko gh_rm_drv.ko gh_dbl.ko gh_msgq.ko gh_arm_drv.ko debug_symbol.ko qcom_pdr_msg.ko qmi_helpers.ko
+bq25960_charger.ko:
+wsa881x_analog_dlkm.ko: wcd_core_dlkm.ko pinctrl-msm.ko qcom-scm.ko gh_rm_drv.ko gh_dbl.ko gh_msgq.ko gh_arm_drv.ko
+cfg80211.ko: rfkill.ko
+dcc_v2.ko: minidump.ko smem.ko qcom_dma_heaps.ko deferred-free-helper.ko msm_dma_iommu_mapping.ko mem_buf_dev.ko gh_mem_notifier.ko gh_rm_heap_manager.ko mem-prot.ko secure_buffer.ko qcom-scm.ko gh_rm_drv.ko gh_dbl.ko gh_msgq.ko gh_arm_drv.ko debug_symbol.ko
+lct_tp.ko:
+goodix_ts.ko: panel_event_notifier.ko
+slim-qcom-ngd-ctrl.ko: slimbus.ko pdr_interface.ko rproc_qcom_common.ko qcom_smd.ko qcom_glink_smem.ko qcom_glink.ko qcom_ipc_logging.ko minidump.ko smem.ko qcom_dma_heaps.ko deferred-free-helper.ko msm_dma_iommu_mapping.ko mem_buf_dev.ko gh_mem_notifier.ko gh_rm_heap_manager.ko mem-prot.ko secure_buffer.ko qcom-scm.ko gh_rm_drv.ko gh_dbl.ko gh_msgq.ko gh_arm_drv.ko debug_symbol.ko qcom_pdr_msg.ko qmi_helpers.ko
+qti_cpufreq_cdev.ko:
+socinfo.ko: smem.ko
+bcl_soc.ko:
+stub-regulator.ko: debug-regulator.ko
+macsec.ko:
+rpm-smd-regulator.ko: rpm-smd.ko qcom-mpm.ko debug-regulator.ko proxy-consumer.ko
+spf_core_dlkm.ko: gpr_dlkm.ko snd_event_dlkm.ko q6_notifier_dlkm.ko q6_pdr_dlkm.ko pdr_interface.ko rproc_qcom_common.ko qcom_smd.ko qcom_glink_smem.ko qcom_glink.ko qcom_ipc_logging.ko minidump.ko smem.ko qcom_dma_heaps.ko deferred-free-helper.ko msm_dma_iommu_mapping.ko mem_buf_dev.ko gh_mem_notifier.ko gh_rm_heap_manager.ko mem-prot.ko secure_buffer.ko qcom-scm.ko gh_rm_drv.ko gh_dbl.ko gh_msgq.ko gh_arm_drv.ko debug_symbol.ko qcom_pdr_msg.ko qmi_helpers.ko
+cpumaxfreq.ko:
+focaltech_fts_i2c.ko: xiaomi_touch_game.ko miev.ko panel_event_notifier.ko
+crc-ccitt.ko:
+pinctrl-spmi-gpio.ko:
+regmap-ram.ko:
+rtc-pm8xxx.ko:
+gh_rm_drv.ko: gh_dbl.ko gh_msgq.ko gh_arm_drv.ko
+qcom_smd-regulator.ko: smd-rpm.ko
+btbcm.ko: bluetooth.ko rfkill.ko
+dwc3-msm.ko: repeater.ko wcd_usbss_i2c.ko redriver.ko qti-regmap-debugfs.ko clk-qcom.ko icc-clk.ko crm-v2.ko gdsc-regulator.ko debug-regulator.ko proxy-consumer.ko qcom_ipc_logging.ko minidump.ko smem.ko qcom_dma_heaps.ko deferred-free-helper.ko msm_dma_iommu_mapping.ko mem_buf_dev.ko gh_mem_notifier.ko gh_rm_heap_manager.ko mem-prot.ko secure_buffer.ko qcom-scm.ko gh_rm_drv.ko gh_dbl.ko gh_msgq.ko gh_arm_drv.ko debug_symbol.ko
+qti_userspace_cdev.ko:
+smd-rpm.ko:
+cdsp-loader.ko:
+rfcomm.ko: bluetooth.ko rfkill.ko
+qcom_pil_info.ko:
+nvmem_qfprom.ko:
+ant_check_div.ko:
+gzvm.ko:
+pinctrl-msm.ko: qcom-scm.ko gh_rm_drv.ko gh_dbl.ko gh_msgq.ko gh_arm_drv.ko
+ieee802154_6lowpan.ko: ieee802154.ko 6lowpan.ko
+machine_dlkm.ko: wcd937x_dlkm.ko mbhc_dlkm.ko fsa4480_i2c.ko wcd9xxx_dlkm.ko audio_prm_dlkm.ko aw87xxx_dlkm.ko fs1815_dlkm.ko lct_audio_info_dlkm.ko wcd_core_dlkm.ko pinctrl-msm.ko bolero_cdc_dlkm.ko qti-regmap-debugfs.ko swr_dlkm.ko audpkt_ion_dlkm.ko spf_core_dlkm.ko gpr_dlkm.ko snd_event_dlkm.ko q6_notifier_dlkm.ko q6_pdr_dlkm.ko pdr_interface.ko rproc_qcom_common.ko qcom_smd.ko qcom_glink_smem.ko qcom_glink.ko qcom_ipc_logging.ko minidump.ko smem.ko qcom_dma_heaps.ko deferred-free-helper.ko msm_dma_iommu_mapping.ko mem_buf_dev.ko gh_mem_notifier.ko gh_rm_heap_manager.ko mem-prot.ko secure_buffer.ko qcom-scm.ko gh_rm_drv.ko gh_dbl.ko gh_msgq.ko gh_arm_drv.ko debug_symbol.ko qcom_pdr_msg.ko qmi_helpers.ko
+hdcp_qseecom_dlkm.ko: qseecom_dlkm.ko mem_buf_dev.ko gh_mem_notifier.ko gh_rm_heap_manager.ko mem-prot.ko secure_buffer.ko qcom-scm.ko gh_rm_drv.ko gh_dbl.ko gh_msgq.ko gh_arm_drv.ko
+mem_buf_dev.ko: gh_mem_notifier.ko gh_rm_heap_manager.ko mem-prot.ko secure_buffer.ko qcom-scm.ko gh_rm_drv.ko gh_dbl.ko gh_msgq.ko gh_arm_drv.ko
+msm_drm.ko: spmi-pmic-arb.ko pinctrl-msm.ko qcom_iommu_util.ko panel_event_notifier.ko msm_dma_iommu_mapping.ko qcom-scm.ko gh_rm_drv.ko gh_dbl.ko gh_msgq.ko gh_arm_drv.ko
+swr_dlkm.ko:
+qcom-pmic-voter.ko:
+aw87xxx_dlkm.ko: fs1815_dlkm.ko lct_audio_info_dlkm.ko
+slimbus.ko:
+cpufreq_ondemand.ko:
+ufshcd-crypto-qti.ko: qcom_ice.ko qcom-scm.ko gh_rm_drv.ko gh_dbl.ko gh_msgq.ko gh_arm_drv.ko
+qpnp-smb5-main.ko: usbpd.ko qcom-pmic-voter.ko qcom_ipc_logging.ko minidump.ko smem.ko qcom_dma_heaps.ko deferred-free-helper.ko msm_dma_iommu_mapping.ko mem_buf_dev.ko gh_mem_notifier.ko gh_rm_heap_manager.ko mem-prot.ko secure_buffer.ko qcom-scm.ko gh_rm_drv.ko gh_dbl.ko gh_msgq.ko gh_arm_drv.ko debug_symbol.ko
+wwan.ko:
+secure_buffer.ko: qcom-scm.ko gh_rm_drv.ko gh_dbl.ko gh_msgq.ko gh_arm_drv.ko
+l2tp_ppp.ko: l2tp_core.ko pppox.ko ppp_generic.ko slhc.ko
+mi_thermal_interface.ko: panel_event_notifier.ko
+phy-qcom-ufs-qmp-v4-khaje.ko: phy-qcom-ufs.ko
+phy-msm-snps-hs.ko: qcom-scm.ko gh_rm_drv.ko gh_dbl.ko gh_msgq.ko gh_arm_drv.ko
+ipam.ko: ipa_fmwk.ko gsim.ko qcom_iommu_util.ko mdt_loader.ko rproc_qcom_common.ko qcom_smd.ko qcom_glink_smem.ko qcom_glink.ko qcom_ipc_logging.ko minidump.ko smem.ko qcom_dma_heaps.ko deferred-free-helper.ko msm_dma_iommu_mapping.ko mem_buf_dev.ko gh_mem_notifier.ko gh_rm_heap_manager.ko mem-prot.ko secure_buffer.ko qcom-scm.ko gh_rm_drv.ko gh_dbl.ko gh_msgq.ko gh_arm_drv.ko debug_symbol.ko qmi_helpers.ko
+glink_probe.ko: qcom_glink_spss.ko rproc_qcom_common.ko qcom_smd.ko qcom_glink_smem.ko qcom_glink.ko qcom_ipc_logging.ko minidump.ko smem.ko qcom_dma_heaps.ko deferred-free-helper.ko msm_dma_iommu_mapping.ko mem_buf_dev.ko gh_mem_notifier.ko gh_rm_heap_manager.ko mem-prot.ko secure_buffer.ko qcom-scm.ko gh_rm_drv.ko gh_dbl.ko gh_msgq.ko gh_arm_drv.ko debug_symbol.ko
+rt_pd_manager.ko: tcpc_class.ko class-dual-role.ko
+msm_gpi.ko: qcom_ipc_logging.ko minidump.ko smem.ko qcom_dma_heaps.ko deferred-free-helper.ko msm_dma_iommu_mapping.ko mem_buf_dev.ko gh_mem_notifier.ko gh_rm_heap_manager.ko mem-prot.ko secure_buffer.ko qcom-scm.ko gh_rm_drv.ko gh_dbl.ko gh_msgq.ko gh_arm_drv.ko debug_symbol.ko
+qcom_scmi_client.ko:
+cnss_nl.ko:
+phy-generic.ko:
+qrtr-smd.ko: qrtr.ko
+cdc-acm.ko:
+cqhci.ko:
+ax88179_178a.ko: usbnet.ko mii.ko
+bt_fm_slim.ko: btpower.ko cnss_utils.ko slimbus.ko rfkill.ko
+qcom-spmi-adc-tm5.ko: qcom-vadc-common.ko
+ufs-qcom.ko: ufshcd-crypto-qti.ko qcom_ice.ko phy-qcom-ufs.ko clk-qcom.ko icc-clk.ko crm-v2.ko gdsc-regulator.ko debug-regulator.ko proxy-consumer.ko qcom_ipc_logging.ko minidump.ko smem.ko qcom_dma_heaps.ko deferred-free-helper.ko msm_dma_iommu_mapping.ko mem_buf_dev.ko gh_mem_notifier.ko gh_rm_heap_manager.ko mem-prot.ko secure_buffer.ko qcom-scm.ko gh_rm_drv.ko gh_dbl.ko gh_msgq.ko gh_arm_drv.ko debug_symbol.ko
+adsp_loader_dlkm.ko: spf_core_dlkm.ko gpr_dlkm.ko snd_event_dlkm.ko q6_notifier_dlkm.ko q6_pdr_dlkm.ko pdr_interface.ko rproc_qcom_common.ko qcom_smd.ko qcom_glink_smem.ko qcom_glink.ko qcom_ipc_logging.ko minidump.ko smem.ko qcom_dma_heaps.ko deferred-free-helper.ko msm_dma_iommu_mapping.ko mem_buf_dev.ko gh_mem_notifier.ko gh_rm_heap_manager.ko mem-prot.ko secure_buffer.ko qcom-scm.ko gh_rm_drv.ko gh_dbl.ko gh_msgq.ko gh_arm_drv.ko debug_symbol.ko qcom_pdr_msg.ko qmi_helpers.ko
+9pnet.ko: netfs.ko
+nvmem_qcom-spmi-sdam.ko:
+vcan.ko: can-dev.ko
+bsd_comp.ko: ppp_generic.ko slhc.ko
+msm_memshare.ko: heap_mem_ext_v01.ko rproc_qcom_common.ko qcom_smd.ko qcom_glink_smem.ko qcom_glink.ko qcom_ipc_logging.ko minidump.ko smem.ko qcom_dma_heaps.ko deferred-free-helper.ko msm_dma_iommu_mapping.ko mem_buf_dev.ko gh_mem_notifier.ko gh_rm_heap_manager.ko mem-prot.ko secure_buffer.ko qcom-scm.ko gh_rm_drv.ko gh_dbl.ko gh_msgq.ko gh_arm_drv.ko debug_symbol.ko qmi_helpers.ko
+pinctrl_lpi_dlkm.ko: spf_core_dlkm.ko gpr_dlkm.ko snd_event_dlkm.ko q6_notifier_dlkm.ko q6_pdr_dlkm.ko pdr_interface.ko rproc_qcom_common.ko qcom_smd.ko qcom_glink_smem.ko qcom_glink.ko qcom_ipc_logging.ko minidump.ko smem.ko qcom_dma_heaps.ko deferred-free-helper.ko msm_dma_iommu_mapping.ko mem_buf_dev.ko gh_mem_notifier.ko gh_rm_heap_manager.ko mem-prot.ko secure_buffer.ko qcom-scm.ko gh_rm_drv.ko gh_dbl.ko gh_msgq.ko gh_arm_drv.ko debug_symbol.ko qcom_pdr_msg.ko qmi_helpers.ko
+battery_auth_class.ko:
+qcom-spmi-adc5.ko: qcom-vadc-common.ko
+xiaomi_touch_game.ko: miev.ko
+gdsc-regulator.ko: debug-regulator.ko proxy-consumer.ko
+mtdblock.ko: mtd_blkdevs.ko mtd.ko
+bolero_cdc_dlkm.ko: qti-regmap-debugfs.ko spf_core_dlkm.ko gpr_dlkm.ko snd_event_dlkm.ko q6_notifier_dlkm.ko q6_pdr_dlkm.ko pdr_interface.ko rproc_qcom_common.ko qcom_smd.ko qcom_glink_smem.ko qcom_glink.ko qcom_ipc_logging.ko minidump.ko smem.ko qcom_dma_heaps.ko deferred-free-helper.ko msm_dma_iommu_mapping.ko mem_buf_dev.ko gh_mem_notifier.ko gh_rm_heap_manager.ko mem-prot.ko secure_buffer.ko qcom-scm.ko gh_rm_drv.ko gh_dbl.ko gh_msgq.ko gh_arm_drv.ko debug_symbol.ko qcom_pdr_msg.ko qmi_helpers.ko
+phy-qcom-ufs-qrbtc-sdm845.ko: phy-qcom-ufs.ko
+arm_smmu.ko: iommu-logger.ko qcom_iommu_util.ko qcom-scm.ko gh_rm_drv.ko gh_dbl.ko gh_msgq.ko gh_arm_drv.ko
+can-raw.ko: can.ko
+rmnet_core.ko: rmnet_ctl.ko qcom_ipc_logging.ko minidump.ko smem.ko qcom_dma_heaps.ko deferred-free-helper.ko msm_dma_iommu_mapping.ko mem_buf_dev.ko gh_mem_notifier.ko gh_rm_heap_manager.ko mem-prot.ko secure_buffer.ko qcom-scm.ko gh_rm_drv.ko gh_dbl.ko gh_msgq.ko gh_arm_drv.ko debug_symbol.ko qmi_helpers.ko
+qnoc-bengal.ko: qnoc-qos-rpm.ko icc-rpm.ko rpm-smd.ko qcom-mpm.ko
+ipa_clientsm.ko: rndisipam.ko ipam.ko ipa_fmwk.ko gsim.ko qcom_iommu_util.ko mdt_loader.ko rproc_qcom_common.ko qcom_smd.ko qcom_glink_smem.ko qcom_glink.ko qcom_ipc_logging.ko minidump.ko smem.ko qcom_dma_heaps.ko deferred-free-helper.ko msm_dma_iommu_mapping.ko mem_buf_dev.ko gh_mem_notifier.ko gh_rm_heap_manager.ko mem-prot.ko secure_buffer.ko qcom-scm.ko gh_rm_drv.ko gh_dbl.ko gh_msgq.ko gh_arm_drv.ko debug_symbol.ko qmi_helpers.ko
+pwrseq-core.ko:
+wcd9xxx_dlkm.ko: audio_prm_dlkm.ko spf_core_dlkm.ko gpr_dlkm.ko snd_event_dlkm.ko q6_notifier_dlkm.ko q6_pdr_dlkm.ko pdr_interface.ko rproc_qcom_common.ko qcom_smd.ko qcom_glink_smem.ko qcom_glink.ko qcom_ipc_logging.ko minidump.ko smem.ko qcom_dma_heaps.ko deferred-free-helper.ko msm_dma_iommu_mapping.ko mem_buf_dev.ko gh_mem_notifier.ko gh_rm_heap_manager.ko mem-prot.ko secure_buffer.ko qcom-scm.ko gh_rm_drv.ko gh_dbl.ko gh_msgq.ko gh_arm_drv.ko debug_symbol.ko qcom_pdr_msg.ko qmi_helpers.ko
+thermal_pause.ko:
+wlan_firmware_service.ko: qmi_helpers.ko
+mmrm_test_module.ko: socinfo.ko msm-mmrm.ko clk-qcom.ko icc-clk.ko crm-v2.ko gdsc-regulator.ko debug-regulator.ko proxy-consumer.ko qcom_ipc_logging.ko minidump.ko smem.ko qcom_dma_heaps.ko deferred-free-helper.ko msm_dma_iommu_mapping.ko mem_buf_dev.ko gh_mem_notifier.ko gh_rm_heap_manager.ko mem-prot.ko secure_buffer.ko qcom-scm.ko gh_rm_drv.ko gh_dbl.ko gh_msgq.ko gh_arm_drv.ko debug_symbol.ko
+tx_macro_dlkm.ko: swr_ctrl_dlkm.ko wcd_core_dlkm.ko pinctrl-msm.ko bolero_cdc_dlkm.ko qti-regmap-debugfs.ko swr_dlkm.ko spf_core_dlkm.ko gpr_dlkm.ko snd_event_dlkm.ko q6_notifier_dlkm.ko q6_pdr_dlkm.ko pdr_interface.ko rproc_qcom_common.ko qcom_smd.ko qcom_glink_smem.ko qcom_glink.ko qcom_ipc_logging.ko minidump.ko smem.ko qcom_dma_heaps.ko deferred-free-helper.ko msm_dma_iommu_mapping.ko mem_buf_dev.ko gh_mem_notifier.ko gh_rm_heap_manager.ko mem-prot.ko secure_buffer.ko qcom-scm.ko gh_rm_drv.ko gh_dbl.ko gh_msgq.ko gh_arm_drv.ko debug_symbol.ko qcom_pdr_msg.ko qmi_helpers.ko
+pppox.ko: ppp_generic.ko slhc.ko
+pinctrl-spmi-mpp.ko:
+wcd_core_dlkm.ko: pinctrl-msm.ko qcom-scm.ko gh_rm_drv.ko gh_dbl.ko gh_msgq.ko gh_arm_drv.ko
+clk-smd-rpm.ko: rpm-smd.ko qcom-mpm.ko clk-qcom.ko icc-clk.ko crm-v2.ko gdsc-regulator.ko debug-regulator.ko proxy-consumer.ko qcom_ipc_logging.ko minidump.ko smem.ko qcom_dma_heaps.ko deferred-free-helper.ko msm_dma_iommu_mapping.ko mem_buf_dev.ko gh_mem_notifier.ko gh_rm_heap_manager.ko mem-prot.ko secure_buffer.ko qcom-scm.ko gh_rm_drv.ko gh_dbl.ko gh_msgq.ko gh_arm_drv.ko debug_symbol.ko
+sm5602_fg.ko: qcom-pmic-voter.ko
+onewire_gpio.ko:
+msm_lmh_dcvs.ko:
+can-gw.ko: can.ko
+regulator_cdev.ko:
+vcpu_stall_detector.ko:
+sc8551_charger.ko:
+btsdio.ko: bluetooth.ko rfkill.ko
+deferred-free-helper.ko:
+qcom_glink_spss.ko: qcom_glink.ko qcom_ipc_logging.ko minidump.ko smem.ko qcom_dma_heaps.ko deferred-free-helper.ko msm_dma_iommu_mapping.ko mem_buf_dev.ko gh_mem_notifier.ko gh_rm_heap_manager.ko mem-prot.ko secure_buffer.ko qcom-scm.ko gh_rm_drv.ko gh_dbl.ko gh_msgq.ko gh_arm_drv.ko debug_symbol.ko
+qseecom_dlkm.ko: mem_buf_dev.ko gh_mem_notifier.ko gh_rm_heap_manager.ko mem-prot.ko secure_buffer.ko qcom-scm.ko gh_rm_drv.ko gh_dbl.ko gh_msgq.ko gh_arm_drv.ko
+virtio_balloon.ko:
+virtio_pci_modern_dev.ko:
+zram.ko: zsmalloc.ko
+nfc.ko: rfkill.ko
+memlat.ko: qcom-pmu-lib.ko qcom_llcc_pmu.ko qcom_scmi_client.ko qcom-dcvs.ko
+radio-i2c-rtc6226-qca.ko:
+focaltech_ts_i2c.ko: lct_tp.ko xiaomi_touch_game.ko miev.ko qpnp-smb5-main.ko usbpd.ko qcom-pmic-voter.ko panel_event_notifier.ko qcom_ipc_logging.ko minidump.ko smem.ko qcom_dma_heaps.ko deferred-free-helper.ko msm_dma_iommu_mapping.ko mem_buf_dev.ko gh_mem_notifier.ko gh_rm_heap_manager.ko mem-prot.ko secure_buffer.ko qcom-scm.ko gh_rm_drv.ko gh_dbl.ko gh_msgq.ko gh_arm_drv.ko debug_symbol.ko
+block2mtd.ko: mtd.ko
+slcan.ko: can-dev.ko
+cnss_utils.ko:
+mii.ko:
+qcom_q6v5.ko: qcom_aoss.ko qcom_sysmon.ko rproc_qcom_common.ko qcom_smd.ko qcom_glink_smem.ko qcom_glink.ko qcom_ipc_logging.ko minidump.ko smem.ko qcom_dma_heaps.ko deferred-free-helper.ko msm_dma_iommu_mapping.ko mem_buf_dev.ko gh_mem_notifier.ko gh_rm_heap_manager.ko mem-prot.ko secure_buffer.ko qcom-scm.ko gh_rm_drv.ko gh_dbl.ko gh_msgq.ko gh_arm_drv.ko debug_symbol.ko qmi_helpers.ko
+wcd_usbss_i2c.ko: qti-regmap-debugfs.ko
+ir-spi.ko:
+msm_sharedmem.ko: qcom-scm.ko gh_rm_drv.ko gh_dbl.ko gh_msgq.ko gh_arm_drv.ko
+ipanetm.ko: ipam.ko ipa_fmwk.ko gsim.ko qcom_iommu_util.ko mdt_loader.ko rproc_qcom_common.ko qcom_smd.ko qcom_glink_smem.ko qcom_glink.ko qcom_ipc_logging.ko minidump.ko smem.ko qcom_dma_heaps.ko deferred-free-helper.ko msm_dma_iommu_mapping.ko mem_buf_dev.ko gh_mem_notifier.ko gh_rm_heap_manager.ko mem-prot.ko secure_buffer.ko qcom-scm.ko gh_rm_drv.ko gh_dbl.ko gh_msgq.ko gh_arm_drv.ko debug_symbol.ko qmi_helpers.ko
+pmic_glink.ko: pdr_interface.ko rproc_qcom_common.ko qcom_smd.ko qcom_glink_smem.ko qcom_glink.ko qcom_ipc_logging.ko minidump.ko smem.ko qcom_dma_heaps.ko deferred-free-helper.ko msm_dma_iommu_mapping.ko mem_buf_dev.ko gh_mem_notifier.ko gh_rm_heap_manager.ko mem-prot.ko secure_buffer.ko qcom-scm.ko gh_rm_drv.ko gh_dbl.ko gh_msgq.ko gh_arm_drv.ko debug_symbol.ko qcom_pdr_msg.ko qmi_helpers.ko
+pdr_interface.ko: rproc_qcom_common.ko qcom_smd.ko qcom_glink_smem.ko qcom_glink.ko qcom_ipc_logging.ko minidump.ko smem.ko qcom_dma_heaps.ko deferred-free-helper.ko msm_dma_iommu_mapping.ko mem_buf_dev.ko gh_mem_notifier.ko gh_rm_heap_manager.ko mem-prot.ko secure_buffer.ko qcom-scm.ko gh_rm_drv.ko gh_dbl.ko gh_msgq.ko gh_arm_drv.ko debug_symbol.ko qcom_pdr_msg.ko qmi_helpers.ko
+qcom_llcc_pmu.ko:
+qcom-spmi-pmic.ko: qti-regmap-debugfs.ko
+sdhci-msm.ko: cqhci.ko qcom_ice.ko pinctrl-msm.ko clk-qcom.ko icc-clk.ko crm-v2.ko gdsc-regulator.ko debug-regulator.ko proxy-consumer.ko qcom_ipc_logging.ko minidump.ko smem.ko qcom_dma_heaps.ko deferred-free-helper.ko msm_dma_iommu_mapping.ko mem_buf_dev.ko gh_mem_notifier.ko gh_rm_heap_manager.ko mem-prot.ko secure_buffer.ko qcom-scm.ko gh_rm_drv.ko gh_dbl.ko gh_msgq.ko gh_arm_drv.ko debug_symbol.ko
+spmi-pmic-arb.ko:
+ucsi_qti_glink.ko: qti_pmic_glink.ko pdr_interface.ko rproc_qcom_common.ko qcom_smd.ko qcom_glink_smem.ko qcom_glink.ko qcom_ipc_logging.ko minidump.ko smem.ko qcom_dma_heaps.ko deferred-free-helper.ko msm_dma_iommu_mapping.ko mem_buf_dev.ko gh_mem_notifier.ko gh_rm_heap_manager.ko mem-prot.ko secure_buffer.ko qcom-scm.ko gh_rm_drv.ko gh_dbl.ko gh_msgq.ko gh_arm_drv.ko debug_symbol.ko qcom_pdr_msg.ko qmi_helpers.ko
