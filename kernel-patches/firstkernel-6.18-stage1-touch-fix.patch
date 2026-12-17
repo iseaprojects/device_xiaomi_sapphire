@@ -1,0 +1,23 @@
+From: OrangeFox sapphire community port
+Subject: [PATCH] ci: drop conflicting generic touch modules from recovery stage1
+
+The recovery stage1 module list seeds xiaomi_touch.ko and focaltech_fts_i2c.ko.
+Sapphire uses xiaomi_touch_game.ko + focaltech_ts_i2c.ko (the generic
+focaltech_fts_i2c driver is blocklisted in vendor_dlkm). Loading xiaomi_touch.ko
+and xiaomi_touch_game.ko together makes the strict first-stage loader abort on
+duplicate exports (different modversions CRCs), bootlooping recovery.
+
+Remove both seeds so recovery stage1 uses the installed vendor_boot modules and
+TWRP loads the sapphire touch stack from vendor_dlkm via TW_LOAD_VENDOR_MODULES.
+
+--- a/kernel_platform/ci/assets/stage1_modules.load.recovery
++++ b/kernel_platform/ci/assets/stage1_modules.load.recovery
+@@ -255,8 +255,6 @@
+ smcinvoke_dlkm.ko
+ qseecom_dlkm.ko
+ swinfo.ko
+-xiaomi_touch.ko
+-focaltech_fts_i2c.ko
+ goodix_ts.ko
+ nt36xxx-i2c.ko
+ synaptics_tcm_ts.ko
