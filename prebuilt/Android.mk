@@ -12,6 +12,7 @@ include $(CLEAR_VARS)
         cp -rf $(LOCAL_PATH)/vendor_boot $(TARGET_RECOVERY_ROOT_OUT); \
         echo "Calling depmod on miui_prebuilt"; \
         $(DEPMOD) -b $(TARGET_RECOVERY_ROOT_OUT)/vendor 1.1; \
+        rm -rf $(TARGET_RECOVERY_ROOT_OUT)/lib/modules/6.18; \
         mkdir -p $(TARGET_RECOVERY_ROOT_OUT)/lib/modules/6.18; \
         cp -f $(LOCAL_PATH)/vendor/lib/modules/1.1/modules.load.recovery $(TARGET_RECOVERY_ROOT_OUT)/lib/modules/6.18/modules.load.recovery; \
         cp -f $(addprefix $(LOCAL_PATH)/vendor/lib/modules/1.1/,$(shell cat $(LOCAL_PATH)/vendor/lib/modules/1.1/modules.load.recovery)) $(TARGET_RECOVERY_ROOT_OUT)/lib/modules/6.18/; \

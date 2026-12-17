@@ -44,28 +44,46 @@ el kernel 6.18 lo aporta la partición `boot` (instalado con este mismo ZIP AnyK
 Síntoma: cualquier ramdisk de recovery (OrangeFox del port, OrangeFox oficial, recovery
 stock con root) quedaba en bucle en el logo Redmi sin ADB ni registros en pstore.
 
-Causa: el `modules.load.recovery` de `stage1` de FirstKernel (206 entradas) incluye
-`xiaomi_touch.ko` y `xiaomi_touch_game.ko`, y ambos exportan los mismos símbolos
-(`get_xiaomi_touch_class`, `xiaomitouch_register_modedata`). El kernel 6.18, en
-`verify_exported_symbols()` (`kernel/module/main.c`), rechaza con `-ENOEXEC` un módulo que
-exporta un símbolo ya perteneciente al kernel u otro módulo cargado. En recovery, el init
-de primera etapa carga `modules.load.recovery` en modo estricto
-(`LoadListedModules(strict=true)`): al fallar `xiaomi_touch_game.ko` (cargado después de
-`xiaomi_touch.ko`), init hace `LOG(FATAL) "Failed to load kernel modules"` y reinicia en
-silencio. En arranque normal no ocurre porque `modules.load` (95 entradas) no incluye
-`xiaomi_touch.ko` (`xiaomi_touch_game.ko` se carga después desde `vendor_dlkm`).
+Causa (reproducida en QEMU aarch64 con el `Image` de FirstKernel, consola serie y el
+initramfs real recovery + vendor_boot): el `modules.load.recovery` de `stage1` de
+FirstKernel (206 entradas) incluye a la vez `xiaomi_touch.ko` y `xiaomi_touch_game.ko`,
+dos drivers que exportan los mismos nombres (`get_xiaomi_touch_class`,
+`xiaomitouch_register_modedata`) pero con **CRCs de modversions distintos**:
+
+- `focaltech_fts_i2c.ko` (en el listado de `stage1`) está compilado contra los símbolos de
+  `xiaomi_touch.ko` (`get_xiaomi_touch_class` CRC `0xbcd57822`,
+  `xiaomitouch_register_modedata` CRC `0xef902d60`).
+- `focaltech_ts_i2c.ko` (el driver táctil real de sapphire; presente en `vendor_dlkm` y en
+  `TW_LOAD_VENDOR_MODULES`) está compilado contra los símbolos de `xiaomi_touch_game.ko`
+  (`get_xiaomi_touch_class` CRC `0xaae236dd`, `xiaomitouch_register_modedata` CRC
+  `0x6c018d35`).
+
+Al cargar ambos en primera etapa, `xiaomi_touch_game.ko` es rechazado por el kernel 6.18 en
+`verify_exported_symbols()` (`kernel/module/main.c`) con
+`xiaomi_touch_game: exports duplicate symbol get_xiaomi_touch_class (owned by xiaomi_touch)`.
+Como el init de primera etapa de recovery carga `modules.load.recovery` en modo estricto
+(`LoadListedModules(strict=true)`), hace `LOG(FATAL) "Failed to load kernel modules"` y
+`reboot("bootloader")` → bucle en el logo sin rastro en pstore. Si se quita
+`xiaomi_touch.ko` dejando `focaltech_fts_i2c.ko`, falla este último por
+`disagrees about version of symbol get_xiaomi_touch_class` (CRC de `xiaomi_touch.ko`).
 
 Arreglo (sin tocar la partición `vendor_boot`): el ramdisk de recovery incluye su propio
 directorio `/lib/modules/6.18/`, que el init de primera etapa prioriza sobre el
 `/lib/modules` plano de `vendor_boot` por coincidir con la versión mayor.menor del kernel:
 
-- `prebuilt/vendor/lib/modules/1.1/modules.load.recovery`: eliminada la línea
-  `xiaomi_touch.ko` (205 entradas, el resto en el mismo orden; ningún módulo depende de
-  `xiaomi_touch.ko` y los 205 resuelven todos sus símbolos).
+- `prebuilt/vendor/lib/modules/1.1/modules.load.recovery`: eliminadas las líneas
+  `xiaomi_touch.ko` y `focaltech_fts_i2c.ko` (204 entradas; se conserva
+  `xiaomi_touch_game.ko`, que es el que usa sapphire junto con `focaltech_ts_i2c.ko` y
+  `lct_tp.ko` que carga después OrangeFox vía `TW_LOAD_VENDOR_MODULES`).
 - `prebuilt/Android.mk`: en `LOCAL_POST_INSTALL_CMD` crea `lib/modules/6.18/` en el root
-  del recovery, copia ahí los 205 `.ko` listados desde `prebuilt/vendor/lib/modules/1.1/`
+  del recovery, copia ahí los 204 `.ko` listados desde `prebuilt/vendor/lib/modules/1.1/`
   (idénticos byte a byte a los de FirstKernel 6.18), copia `modules.load.recovery` y
-  regenera la metadata con `$(DEPMOD) -b $(TARGET_RECOVERY_ROOT_OUT) 6.18`.
+  regenera la metadata con `$(DEPMOD) -b $(TARGET_RECOVERY_ROOT_OUT) 6.18` (así
+  `modules.dep` ya no empareja `focaltech_fts_i2c.ko` con `xiaomi_touch_game.ko`).
+
+En QEMU con este initramfs la primera etapa carga los 204 módulos sin errores, arranca la
+segunda etapa de init y lanza el proceso `recovery`; no aparece ningún `disagrees`, 
+`Unresolved` ni `exports duplicate`.
 
 `prebuilt/vendor/lib/modules/1.1/` conserva los 379 `.ko` del build de FirstKernel y el
 `vendor_boot` de la partición no se modifica.
