@@ -112,6 +112,23 @@ anterior: al cargar esos módulos, QG inicializó
 `qbg-battery-profile-guanyu-5000mAh-new` y `battery` pasó a reportar capacidad y estado de
 carga. En QEMU la primera etapa carga los 209 módulos sin errores de símbolos.
 
+## Firmware táctil de sapphire
+
+El device tree base de topaz traía `prebuilt/vendor/firmware/focaltech_ts_fw_samsung_ft3519t.bin`
+del topaz (53472 bytes, SHA-256 `46bc98ae…`, versión `0x36`). En sapphire el driver táctil
+(`focaltech_ts_i2c.ko`, que depende de `lct_tp`, `xiaomi_touch_game`, `panel_event_notifier`
+y `qpnp-smb5-main`; el genérico `focaltech_fts_i2c.ko` está en la blocklist de `vendor_dlkm`
+de sapphire) actualiza el firmware del chip cuando la versión del archivo no coincide con la
+del chip. Si llegara a cargar el `.bin` de topaz, grabaría firmware con otra escala de
+coordenadas (Y hasta ~48000 con máximo declarado 38399) y el táctil quedaría descalibrado.
+
+Sustituido por el firmware de sapphire extraído de `/odm/firmware/` del teléfono (Lunaris
+3.14): 69008 bytes, SHA-256 `71d109a91da619c94229d06e833e81f93e23851e7b7fdd851815d357d956f2eb`,
+versión `0x2f` (la que reporta el chip en `0x2f`: `/proc/tp_info` →
+`[Vendor]samsung,[FW]0x2f,[IC]ft3519t`). En el recovery probado la petición de firmware del
+driver fallaba con `-2` durante el arranque y el chip quedaba en `0x2f`; con este archivo,
+aunque la carga llegue a funcionar, la versión coincide con la del chip.
+
 ## Recompilar
 
 ```bash
