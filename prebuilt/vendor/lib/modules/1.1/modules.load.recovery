@@ -150,6 +150,11 @@ qcom-dload-mode.ko
 reboot-mode.ko
 qcom-pon.ko
 qcom-pmic-voter.ko
+battery_auth_class.ko
+auth_battery.ko
+ds28e30_verify.ko
+slg_verify.ko
+stick_verify.ko
 qpnp-smb5-main.ko
 qcom-qpnp-qg.ko
 bq2589x_charger.ko

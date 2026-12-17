@@ -72,21 +72,45 @@ directorio `/lib/modules/6.18/`, que el init de primera etapa prioriza sobre el
 `/lib/modules` plano de `vendor_boot` por coincidir con la versión mayor.menor del kernel:
 
 - `prebuilt/vendor/lib/modules/1.1/modules.load.recovery`: eliminadas las líneas
-  `xiaomi_touch.ko` y `focaltech_fts_i2c.ko` (204 entradas; se conserva
-  `xiaomi_touch_game.ko`, que es el que usa sapphire junto con `focaltech_ts_i2c.ko` y
-  `lct_tp.ko` que carga después OrangeFox vía `TW_LOAD_VENDOR_MODULES`).
+  `xiaomi_touch.ko` y `focaltech_fts_i2c.ko` y añadidos los 5 módulos de autenticación de
+  batería (209 entradas; se conserva `xiaomi_touch_game.ko`, que es el que usa sapphire
+  junto con `focaltech_ts_i2c.ko` y `lct_tp.ko` que carga después OrangeFox vía
+  `TW_LOAD_VENDOR_MODULES`).
 - `prebuilt/Android.mk`: en `LOCAL_POST_INSTALL_CMD` crea `lib/modules/6.18/` en el root
-  del recovery, copia ahí los 204 `.ko` listados desde `prebuilt/vendor/lib/modules/1.1/`
+  del recovery, copia ahí los 209 `.ko` listados desde `prebuilt/vendor/lib/modules/1.1/`
   (idénticos byte a byte a los de FirstKernel 6.18), copia `modules.load.recovery` y
   regenera la metadata con `$(DEPMOD) -b $(TARGET_RECOVERY_ROOT_OUT) 6.18` (así
   `modules.dep` ya no empareja `focaltech_fts_i2c.ko` con `xiaomi_touch_game.ko`).
 
-En QEMU con este initramfs la primera etapa carga los 204 módulos sin errores, arranca la
+En QEMU con este initramfs la primera etapa carga los 209 módulos sin errores, arranca la
 segunda etapa de init y lanza el proceso `recovery`; no aparece ningún `disagrees`, 
 `Unresolved` ni `exports duplicate`.
 
 `prebuilt/vendor/lib/modules/1.1/` conserva los 379 `.ko` del build de FirstKernel y el
 `vendor_boot` de la partición no se modifica.
+
+## Arreglo del reporte de batería en recovery
+
+Síntoma: `qcom-qpnp-qg` no cargaba el perfil de batería en recovery:
+`QG-K: qg_setup_battery: Failed to load battery-profile rc=-517` y
+`pm7250b_charger: smblib_get_prop_batt_capacity: Couldn't get capacity prop rc=-19`
+(la capacidad de `/sys/class/power_supply/battery/capacity` salía vacía).
+
+Causa: al final de `qg_load_battery_profile()`, `qcom-qpnp-qg.ko` obtiene el power supply
+`batt_verify` con `power_supply_get_by_name("batt_verify")`. Si no existe todavía devuelve
+`-EPROBE_DEFER` (`-517`). Ese power supply lo registra `auth_battery.ko` (necesita
+`battery_auth_class.ko`; los proveedores de autenticación son `ds28e30_verify.ko`,
+`slg_verify.ko` y `stick_verify.ko`). Esos 5 módulos están en `vendor_dlkm` 6.18 pero no
+estaban en la lista de primera etapa `modules.load.recovery` (206 entradas); en Android los
+carga después `vendor_dlkm` en segunda etapa, por eso allí sí funcionaba.
+
+Arreglo: añadidos `battery_auth_class.ko`, `auth_battery.ko`, `ds28e30_verify.ko`,
+`slg_verify.ko` y `stick_verify.ko` a `modules.load.recovery` justo antes de
+`qpnp-smb5-main.ko` / `qcom-qpnp-qg.ko` (209 entradas en total; los `.ko` ya estaban en
+`prebuilt/vendor/lib/modules/1.1/`). Verificado en caliente en el teléfono con el recovery
+anterior: al cargar esos módulos, QG inicializó
+`qbg-battery-profile-guanyu-5000mAh-new` y `battery` pasó a reportar capacidad y estado de
+carga. En QEMU la primera etapa carga los 209 módulos sin errores de símbolos.
 
 ## Recompilar
 
