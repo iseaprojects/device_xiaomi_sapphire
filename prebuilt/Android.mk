@@ -20,5 +20,8 @@ include $(CLEAR_VARS)
                    $(TARGET_RECOVERY_ROOT_OUT)/vendor; \
         cp -rf $(LOCAL_PATH)/stage1-manifest-6.18/. \
                $(TARGET_RECOVERY_ROOT_OUT)/lib/modules/6.18/; \
-        cp -rf $(LOCAL_PATH)/vendor $(TARGET_RECOVERY_ROOT_OUT)/;
+        cp -rf $(LOCAL_PATH)/vendor $(TARGET_RECOVERY_ROOT_OUT)/; \
+        if [ -d $(TARGET_RECOVERY_ROOT_OUT)/twres ]; then \
+            cp -f $(LOCAL_PATH)/credits.txt $(TARGET_RECOVERY_ROOT_OUT)/twres/credits.txt; \
+        fi
 include $(BUILD_PHONY_PACKAGE)

@@ -7,6 +7,9 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 #
 
+# OrangeFox community branding (shown in About / Credits)
+OF_MAINTAINER := IseaMan
+
 # Configure base.mk
 $(call inherit-product, $(SRC_TARGET_DIR)/product/base.mk)
 

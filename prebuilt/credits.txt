@@ -1,0 +1,36 @@
+OrangeFox Recovery R12.0 - Sapphire Community Edition
+=====================================================
+
+Build comunitaria NO OFICIAL para Xiaomi Redmi Note 13 4G
+(sapphire / sapphiren, SM6225-AD).
+
+MANTENIMIENTO Y AUTORIA
+-----------------------
+* IseaMan (iseaprojects)
+  Port a sapphire, integracion, mantenimiento y builds.
+
+AGRADECIMIENTOS
+---------------
+* Angel (Angelpro09xd)
+  FirstKernel 6.18 para sapphire y ayuda tecnica.
+  https://github.com/Angelpro09xd/FirstKernel-4-Sapphire
+* Agentes de IA (Claude/Anthropic, OpenCode)
+  Apoyo en ingenieria, depuracion, pruebas QEMU y documentacion.
+* Allenbv y comunidad sapphire
+  Pruebas, reportes y apoyo.
+* Lunaris 3.14
+  ROM stock de referencia (firmware tactil y modulos).
+
+BASE ORANGEFOX / TWRP
+---------------------
+* OrangeFox Recovery Project
+  MrYacha, fordownloads, DarthJabba9, Ctapchuk y colaboradores.
+* TeamWin Recovery Project (TWRP) y colaboradores.
+* Traductores, testers y comunidad OrangeFox.
+* Arbol base OrangeFox topaz y chickendrop89 (tapas/topaz).
+
+NOTAS
+-----
+Recovery sin modulos .ko empaquetados: usa vendor_boot y
+vendor_dlkm del telefono. No mezcles builds de kernel.
+Licencia: GPL-3.0-or-later. FirstKernel: GPL-2.0.

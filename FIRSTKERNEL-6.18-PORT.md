@@ -127,12 +127,39 @@ En QEMU con el kernel FirstKernel 6.18.68 y el initramfs de este recovery:
 
 Validación en el teléfono real (sapphire, Android 16 / Lunaris 3.14,
 FirstKernel `6.18.68-FirstKernel`, ranura `_b`): se flasheó únicamente
-`recovery_b` con `recovery.img` (SHA-256 `b760282e…33d2`) y arrancó recovery con
-224 módulos (204 de primera etapa + 20 de TWRP), sin errores de módulos; táctil
-`focaltech_ts_i2c` + `fts_ts` con `/proc/tp_info` en `0x2f`; batería `100%`
-`Charging` a `26.3 °C` con perfil QG cargado; `/metadata` y `/cache` montados;
-`/data` descifrado y montado en `dm-14`; ADB root funcional; y Android arrancó
-normalmente al salir del recovery.
+`recovery_b` con `recovery.img` de la build sin `.ko` `b760282e…33d2` y arrancó
+recovery con 224 módulos (204 de primera etapa + 20 de TWRP), sin errores de
+módulos; táctil `focaltech_ts_i2c` + `fts_ts` con `/proc/tp_info` en `0x2f`;
+batería `100% Charging` a `26.3 °C` con perfil QG cargado; `/metadata` y
+`/cache` montados; `/data` descifrado y montado en `dm-14`; ADB root funcional;
+y Android arrancó normalmente al salir del recovery. La build final Sapphire
+Community Edition (`12369609…955a`) conserva esa misma lógica y añade solo
+créditos/branding; se validó en QEMU (lista `stage1` rota y corregida) y en la
+auditoría de ramdisk/ZIP.
+
+## Branding, créditos y edición Sapphire Community
+
+Esta rama se distribuye como **Sapphire Community Edition** para `sapphire` /
+`sapphiren` (el target interno de compilación sigue siendo `twrp_topaz-eng` por
+herencia de la base OrangeFox; las copias de release se renombran a
+`OrangeFox-R12.0-Unofficial-sapphire-community.zip` y
+`recovery-sapphire-community.img`).
+
+- **Mantenedor:** `OF_MAINTAINER := IseaMan` en `device.mk` (se compila en
+  `DataManager::SetDefaultValues` y aparece en «Acerca de»).
+- **Créditos en el recovery:** `prebuilt/credits.txt` se instala en
+  `/twres/credits.txt` (pantalla **Ajustes → Acerca de → Créditos**) mediante el
+  callback `tools/orangefox_sapphire_branding.sh --first-call`, registrado con
+  `FOX_LOCAL_CALLBACK_SCRIPT` en `vendorsetup.sh`; `prebuilt/Android.mk` incluye
+  además una copia de respaldo si `/twres` ya existe.
+- **Créditos e instalador en el ZIP:** el callback `--last-call` (justo antes de
+  firmar el ZIP) añade `CREDITS.txt` y ajusta
+  `META-INF/com/google/android/update-binary` a `TARGET_DEVICE="sapphire"` y
+  `TARGET_DEVICE_ALT="sapphire,sapphiren"`; `vendorsetup.sh` exporta
+  `TARGET_DEVICE_ALT="sapphire,sapphiren"`.
+- **Créditos completos en el repo:** `CREDITS.md` (IseaMan, agentes de IA,
+  Angel/Angelpro09xd por FirstKernel 6.18 y ayuda técnica, OrangeFox/TWRP, base
+  topaz/tapas, Lunaris 3.14, Allenbv y comunidad sapphire).
 
 ## Reporte de batería en recovery
 

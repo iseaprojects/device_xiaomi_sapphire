@@ -1,20 +1,24 @@
-# Release — OrangeFox R12.0 Unofficial · sapphire (community, módulos sin `.ko`)
+# Release — OrangeFox R12.0 Unofficial · sapphire (Sapphire Community Edition, módulos sin `.ko`)
 
 **Fecha:** 2026-12-17
+**Edición:** Sapphire Community Edition (solo `sapphire` / `sapphiren`)
 **Dispositivo:** Xiaomi Redmi Note 13 4G (`sapphire` / `sapphiren`, SM6225-AD)
-**Base:** OrangeFox `fox_12.1` (device tree `OrangeFox/device/topaz` `b2bb6d1`)
+**Base:** OrangeFox `fox_12.1` (árbol base OrangeFox `device/topaz` `b2bb6d1`)
 **Rama:** `fox-12.1-fk618`
 
 ## Artefactos
 
 | Archivo | Tamaño | SHA-256 |
 |---|---:|---|
-| `OrangeFox-R12.0-Unofficial-sapphire-community.zip` | 62985432 bytes | `f9aee5c5cc73d06c1728da14e8d3596cbca96f9975284f36d32105fbda6bd720` |
-| `recovery-sapphire-community.img` | 104857600 bytes | `b760282e1cbe9919bfe408c2d6782450c10140b8e71dd103cb85e26c8cbe33d2` |
+| `OrangeFox-R12.0-Unofficial-sapphire-community.zip` | 62986085 bytes | `954896c1ef5e0379d8463e3dc053f457a8134d5a04c05c7ab43686332334d9bd` |
+| `recovery-sapphire-community.img` | 104857600 bytes | `12369609f19185d17423694e31bc5f26e904ab45314047b8c88c463f7e7e955a` |
 
-El ZIP está firmado con las claves de test del árbol OrangeFox y contiene el
-mismo `recovery.img` (SHA-256 `b760282e…`). El `.img` es un ramdisk para la
-partición `recovery` de la ranura activa; **no incluye kernel**.
+El ZIP está firmado con las claves de test del árbol OrangeFox (`META-INF/CERT.*`)
+y contiene el mismo `recovery.img` (SHA-256 `12369609…955a`). Incluye
+`CREDITS.txt` en la raíz y su instalador está configurado para
+`TARGET_DEVICE="sapphire"` / `TARGET_DEVICE_ALT="sapphire,sapphiren"`. El `.img`
+es un ramdisk para la partición `recovery` de la ranura activa; **no incluye
+kernel**.
 
 Firmware táctil incluido en el ramdisk:
 `vendor/firmware/focaltech_ts_fw_samsung_ft3519t.bin`
@@ -37,6 +41,13 @@ versión `0x2f`).
   `stick_verify`) y el stack táctil de sapphire (`focaltech_ts_i2c`, `lct_tp`,
   `xiaomi_touch_game`, `panel_event_notifier`, `miev`).
 - **Firmware táctil sapphire v0x2f** en lugar del firmware de topaz.
+- **Branding y créditos de sapphire:** mantenedor **IseaMan** en «Acerca de»
+  (`OF_MAINTAINER := IseaMan` en `device.mk`), créditos comunitarios en
+  `/twres/credits.txt` (IseaMan, agentes de IA, Angel, base OrangeFox/TWRP y
+  comunidad), `CREDITS.txt` en la raíz del ZIP e instalador restringido a
+  `sapphire`/`sapphiren`. Se aplica con `tools/orangefox_sapphire_branding.sh`
+  (callback `--first-call`/`--last-call` vía `vendorsetup.sh`) y
+  `prebuilt/credits.txt`.
 - **Herramientas para la comunidad:**
   - `tools/gen_stage1_manifest.py` — regenera el manifiesto 6.18 desde metadatos
     de `vendor_boot` sin copiar `.ko`.
@@ -45,25 +56,34 @@ versión `0x2f`).
   - `tools/patch_firstkernel_ak3.py` — parche opcional de un ZIP AnyKernel3 de
     FirstKernel ya descargado.
 - Documentación en español (`README.md`, `FIRSTKERNEL-6.18-PORT.md`) e inglés
-  (`README_EN.md`).
+  (`README_EN.md`), más créditos completos en `CREDITS.md`.
 
 ## Verificación
 
-- **QEMU aarch64 con kernel real FirstKernel 6.18.68 (`Image`):**
+- **QEMU aarch64 con kernel real FirstKernel 6.18.68 (`Image`) y la build final
+  `12369609…955a`:**
   - `vendor_boot` actual con `modules.load.recovery` defectuoso (incluye
-    `xiaomi_touch.ko` + `focaltech_fts_i2c.ko`): arranca sin errores de módulos
-    ni `exports duplicate`, llega a segunda etapa e inicia `recovery`.
+    `xiaomi_touch.ko` + `focaltech_fts_i2c.ko`): sin errores de módulos ni
+    `exports duplicate`, llega a segunda etapa e inicia `recovery`.
   - Lista `stage1` corregida: mismo resultado.
-- **Imagen desempaquetada:** 0 archivos `.ko` en el ramdisk; sin
+- **Imagen desempaquetada/auditada:** 0 archivos `.ko` en el ramdisk; sin
   `/vendor/lib/modules` ni `/vendor_boot`; manifiesto 6.18 con 4 archivos de
-  texto; firmware táctil presente con hash correcto.
+  texto; firmware táctil presente con hash correcto; `/twres/credits.txt`
+  (1205 bytes) idéntico a `prebuilt/credits.txt`; `IseaMan` compilado en
+  `DataManager::SetDefaultValues` del binario `recovery`; ZIP con `CREDITS.txt`
+  (1205 bytes), firmas `META-INF/CERT.RSA`/`CERT.SF`/`MANIFEST.MF` e instalador
+  `TARGET_DEVICE="sapphire"` / `TARGET_DEVICE_ALT="sapphire,sapphiren"`.
 - **Kernel stock 5.15:** se verificó que `init` ignora `/lib/modules/6.18` y usa
   el `/lib/modules` plano del `vendor_boot` stock (la prueba completa en QEMU no
   alcanza la segunda etapa por módulos de hardware real del kernel stock, no por
   el recovery).
 - **Teléfono real (sapphire, Android 16 / Lunaris 3.14, FirstKernel 6.18.68,
-  ranura `_b`):** recovery flasheado solo en `recovery_b` (sin tocar `boot`,
-  `vendor_boot`, `vendor_dlkm`, `dtbo`, `vbmeta` ni `/data`) y probado:
+  ranura `_b`):** prueba realizada sobre la build sin `.ko` inmediatamente
+  anterior (`b760282e…33d2`), idéntica en lógica de recovery/módulos; la build
+  final Sapphire Community Edition añade solo créditos/branding y se validó en
+  QEMU y auditoría de artefactos. Recovery flasheado solo en `recovery_b` (sin
+  tocar `boot`, `vendor_boot`, `vendor_dlkm`, `dtbo`, `vbmeta` ni `/data`) y
+  probado:
   - Arrancó hasta la UI de OrangeFox con **224 módulos** cargados: 204 de primera
     etapa mediante el manifiesto `/lib/modules/6.18/` (desde los `.ko` reales del
     `vendor_boot`) + 20 módulos de hardware cargados por TWRP desde
@@ -94,7 +114,7 @@ versión `0x2f`).
    vez). No formatees `/data`.
 2. Desde OrangeFox/TWRP existente: flashea
    `OrangeFox-R12.0-Unofficial-sapphire-community.zip` sin wipes y reinicia a
-   recovery.
+   recovery. El instalador solo acepta `sapphire` o `sapphiren`.
 3. Desde bootloader: `fastboot flash recovery_b recovery-sapphire-community.img`
    (o `recovery_a` si la ranura activa es `_a`). **No uses `fastboot boot`.**
 
@@ -107,3 +127,17 @@ versión `0x2f`).
   `vendor_dlkm` deben coincidir).
 - El proyecto no modifica la ROM ni rootifica el sistema; los addons incluidos
   son los de OrangeFox.
+
+## Créditos
+
+Lista completa en `CREDITS.md`.
+
+- **IseaMan (`iseaprojects`)** — port a sapphire, integración del recovery sin
+  `.ko`, manifiesto 6.18, pruebas, documentación, builds y mantenimiento.
+- **Agentes de IA** — Claude (Anthropic) por la revisión del diseño comunitario
+  sin módulos; agentes de IA de OpenCode por ingeniería, depuración, QEMU,
+  manifiesto y documentación.
+- **Angel (`Angelpro09xd`)** — FirstKernel-4-Sapphire 6.18 y ayuda técnica.
+- **OrangeFox Recovery Project**, **TeamWin (TWRP)**, árbol base `topaz`,
+  **chickendrop89** (`tapas`), **Lunaris 3.14**, **Allenbv** y la comunidad
+  sapphire.
