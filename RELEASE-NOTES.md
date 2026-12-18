@@ -67,8 +67,9 @@ versión `0x2f`).
     para el repo de FirstKernel.
   - `tools/patch_firstkernel_ak3.py` — parche opcional de un ZIP AnyKernel3 de
     FirstKernel ya descargado.
-- Documentación en español (`README.md`, `FIRSTKERNEL-6.18-PORT.md`) e inglés
-  (`README_EN.md`), más créditos completos en `CREDITS.md`.
+- Documentación en inglés (`README.md`, por defecto) y en español
+  (`README_ES.md`, `FIRSTKERNEL-6.18-PORT.md`), más créditos completos en
+  `CREDITS.md`.
 
 ## Verificación
 
