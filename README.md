@@ -11,7 +11,7 @@ Xiaomi Redmi Note 13 4G (`sapphire` / `sapphiren`, SM6225-AD).
 > identifies as **Sapphire Community Edition**. **Do not flash it on `topaz`,
 > `tapas`, `creek` or other models.**
 
-Documentación en español: [README_ES.md](README_ES.md) · Full credits:
+Spanish documentation: [README_ES.md](README_ES.md) · Full credits:
 [CREDITS.md](CREDITS.md).
 
 ---
