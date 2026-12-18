@@ -88,9 +88,11 @@ versión `0x2f`).
   se genera como `OrangeFox-R12.0-Unofficial-sapphire.zip` y los props del
   recovery salen con `ro.product.device=sapphire`, `ro.product.name=fox_sapphire`
   y `ro.product.model=Redmi Note 13 4G`.
-- **Estado en teléfono real:** esta build del device tree full sapphire aún no se
-  ha flasheado; la validación en hardware corresponde a la base sin `.ko`
-  `b760282e…` (ver abajo).
+- **Estado en teléfono real:** esta build del device tree full sapphire se
+  flasheó en `recovery_b` (solo `fastboot flash recovery_b`, sin tocar otras
+  particiones) y Android 16 arrancó normal (`sys.boot_completed=1`); la prueba
+  completa de recovery en hardware corresponde a la base sin `.ko` `b760282e…`
+  (ver abajo).
 - **Kernel stock 5.15:** se verificó que `init` ignora `/lib/modules/6.18` y usa
   el `/lib/modules` plano del `vendor_boot` stock (la prueba completa en QEMU no
   alcanza la segunda etapa por módulos de hardware real del kernel stock, no por
