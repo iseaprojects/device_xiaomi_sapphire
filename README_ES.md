@@ -111,8 +111,9 @@ Lista completa en [CREDITS.md](CREDITS.md).
   referencia, aportes y pruebas.
 
 El device tree y los scripts de este repositorio se distribuyen bajo
-**GPL-3.0-or-later**, en línea con OrangeFox. Los blobs propietarios de Xiaomi y
-terceros conservan sus licencias originales. FirstKernel es GPL-2.0; si
-redistribuyes un ZIP parcheado, enlaza la fuente correspondiente del kernel.
+**GPL-3.0-or-later** (ver [LICENSE](LICENSE)), en línea con OrangeFox. Los blobs
+propietarios de Xiaomi y terceros conservan sus licencias originales. FirstKernel
+es GPL-2.0; si redistribuyes un ZIP parcheado, enlaza la fuente correspondiente
+del kernel.
 
 Repositorio: [iseaprojects/device_xiaomi_sapphire](https://github.com/iseaprojects/device_xiaomi_sapphire)

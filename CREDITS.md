@@ -50,7 +50,8 @@ incluye además `CREDITS.txt` en su raíz y el mantenedor del build aparece como
 ## Licencias
 
 - Device tree, scripts y documentación de este repositorio:
-  **GPL-3.0-or-later**, en línea con OrangeFox.
+  **GPL-3.0-or-later** (texto completo en [LICENSE](LICENSE)), en línea con
+  OrangeFox.
 - OrangeFox / TWRP: sus licencias originales (GPL y Apache-2.0 según el
   componente).
 - FirstKernel: **GPL-2.0**. Si redistribuyes un ZIP de FirstKernel parcheado con
