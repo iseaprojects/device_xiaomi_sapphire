@@ -9,8 +9,9 @@ Este proyecto existe gracias a:
 
 - **IseaMan (`iseaprojects`)** — port a sapphire, integración del recovery sin
   módulos `.ko`, manifiesto de primera etapa 6.18, pruebas, documentación,
-  builds y mantenimiento de la rama `fox-12.1-fk618`
-  ([device_xiaomi_topaz](https://github.com/iseaprojects/device_xiaomi_topaz)).
+  builds y mantenimiento del device tree
+  ([device_xiaomi_sapphire](https://github.com/iseaprojects/device_xiaomi_sapphire))
+  en `device/xiaomi/sapphire`.
 
 ## Agentes de IA
 
@@ -28,8 +29,9 @@ Este proyecto existe gracias a:
 ## Bases y comunidad
 
 - **OrangeFox Recovery Project** — recovery, interfaz, instalador y árbol base
-  `device/xiaomi/topaz`; equipo y colaboradores: MrYacha, fordownloads,
-  DarthJabba9, Ctapchuk y el resto de contribuidores.
+  OrangeFox (`device/xiaomi/topaz` en la base original del port); equipo y
+  colaboradores: MrYacha, fordownloads, DarthJabba9, Ctapchuk y el resto de
+  contribuidores.
 - **TeamWin Recovery Project (TWRP)** — base técnica de recovery y módulos
   (TWRP Team y colaboradores).
 - **Darth9 / OrangeFox topaz tree** y **chickendrop89** — árbol original
@@ -63,15 +65,16 @@ incluye además `CREDITS.txt` en su raíz y el mantenedor del build aparece como
 Unofficial community build for the Xiaomi Redmi Note 13 4G (`sapphire` /
 `sapphiren`).
 
-- **IseaMan (`iseaprojects`)** — sapphire port, module-less recovery architecture,
-  6.18 stage1 manifest, testing, documentation, builds and branch maintenance.
+- **IseaMan (`iseaprojects`)** — sapphire port, dedicated
+  `device/xiaomi/sapphire` tree, module-less recovery architecture, 6.18 stage1
+  manifest, testing, documentation, builds and maintenance.
 - **AI agents** — Claude (Anthropic) for the module-less community design review;
   OpenCode AI agents for engineering assistance, debugging, QEMU validation,
   manifest generation, packaging and documentation.
 - **Angel (`Angelpro09xd`)** — FirstKernel-4-Sapphire 6.18 kernel, AnyKernel3
   ZIP and technical help.
 - **OrangeFox Recovery Project**, **TeamWin Recovery Project (TWRP)**, the
-  OrangeFox `topaz` tree, **chickendrop89** (`tapas` base tree), **Lunaris 3.14**,
+  OrangeFox `topaz` base tree, **chickendrop89** (`tapas` base tree), **Lunaris 3.14**,
   **Allenbv** and the **sapphire community** — base work, reference data, testing
   and support.
 

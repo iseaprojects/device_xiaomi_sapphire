@@ -3,10 +3,13 @@
 # OrangeFox sapphire community branding callback.
 #
 # Invoked by vendor/recovery/OrangeFox_vendor.sh through
-# FOX_LOCAL_CALLBACK_SCRIPT (exported in device/xiaomi/topaz/vendorsetup.sh):
+# FOX_LOCAL_CALLBACK_SCRIPT (exported in device/xiaomi/sapphire/vendorsetup.sh):
 #   --first-call <ramdisk> : install community credits in /twres/credits.txt
-#   --last-call  <zipdir>  : add CREDITS.txt and brand the installer for
-#                            sapphire / sapphiren before the ZIP is signed.
+#   --last-call  <zipdir>  : add CREDITS.txt to the ZIP before it is signed.
+#
+# The installer's TARGET_DEVICE="sapphire" / TARGET_DEVICE_ALT="sapphiren"
+# come natively from the twrp_sapphire product (FOX_DEVICE=sapphire) and
+# vendorsetup.sh (TARGET_DEVICE_ALT="sapphiren").
 #
 set -euo pipefail
 
@@ -35,12 +38,7 @@ case "$MODE" in
         ;;
     --last-call)
         cp -f "$CREDITS" "$TARGET_DIR/CREDITS.txt"
-        UB="$TARGET_DIR/META-INF/com/google/android/update-binary"
-        if [ -f "$UB" ]; then
-            sed -i -e 's|^TARGET_DEVICE=.*|TARGET_DEVICE="sapphire"|' \
-                   -e 's|^TARGET_DEVICE_ALT=.*|TARGET_DEVICE_ALT="sapphire,sapphiren"|' "$UB"
-        fi
-        echo "-- [sapphire] Added CREDITS.txt and branded installer for sapphire/sapphiren"
+        echo "-- [sapphire] Added CREDITS.txt to the ZIP root"
         ;;
     *)
         echo "unknown mode: $MODE" >&2

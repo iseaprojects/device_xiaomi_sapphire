@@ -3,12 +3,13 @@
 **Unofficial** OrangeFox recovery (base R12.1, internal release R12.0) for the
 Xiaomi Redmi Note 13 4G (`sapphire` / `sapphiren`, SM6225-AD).
 
-> **Sapphire project:** this branch is dedicated exclusively to **sapphire /
-> sapphiren** (Xiaomi Redmi Note 13 4G). The signed installer ZIP is configured
-> for `sapphire` (with `sapphiren` as accepted alias), recovery identifies as
-> **Sapphire Community Edition**, and the build tree keeps the internal target
-> name `twrp_topaz-eng` only as inherited from the OrangeFox base. **Do not flash
-> it on `topaz`, `tapas`, `creek` or other models.**
+> **Sapphire project:** full dedicated device tree at
+> `device/xiaomi/sapphire` (product `twrp_sapphire`, target
+> `twrp_sapphire-eng`), for **sapphire / sapphiren** only (Xiaomi Redmi Note
+> 13 4G; same hardware, NFC/non-NFC variant). The signed installer ZIP is
+> configured for `sapphire` with `sapphiren` as accepted alias, and recovery
+> identifies as **Sapphire Community Edition**. **Do not flash it on `topaz`,
+> `tapas`, `creek` or other models.**
 
 Spanish documentation: [README.md](README.md) · Full credits:
 [CREDITS.md](CREDITS.md).
@@ -26,25 +27,28 @@ Spanish documentation: [README.md](README.md) · Full credits:
   backup/restore, ZIP flashing, MTP, ADB, display, touch, vibrator, flashlight
   and battery (`83% Charging 28°C`). Android 16 (Lunaris 3.14) booted normally
   afterwards.
-- **Current community build (Sapphire Community Edition, module-less):**
-  - `recovery-sapphire-community.img` — SHA-256 `12369609…955a`
-    (104857600 bytes); ZIP `OrangeFox-R12.0-Unofficial-sapphire-community.zip` —
-    SHA-256 `954896c1…d9bd` (62986085 bytes).
-  - Validated in QEMU aarch64 with the real FirstKernel 6.18.68 kernel and
-    `vendor_boot` modules (both the currently broken and the fixed
-    `modules.load.recovery` lists), plus ramdisk/installer audit: 0 `.ko`,
-    credits at `/twres/credits.txt`, maintainer **IseaMan** compiled into
-    recovery, `CREDITS.txt` in the ZIP and installer
-    `TARGET_DEVICE="sapphire"` / `TARGET_DEVICE_ALT="sapphire,sapphiren"`.
-  - The module-less base (same architecture, build `b760282e…`) was **tested on
-    real sapphire hardware** with FirstKernel 6.18.68: recovery booted with 224
-    modules (204 first-stage modules from the manifest and 20 from
-    `vendor`/`vendor_dlkm`), battery `100% Charging 26.3°C` using QG profile
-    `qbg-battery-profile-guanyu-5000mAh-new`, `focaltech_ts_i2c` +
-    `xiaomi_touch_game` + `lct_tp` loaded with `/proc/tp_info` reporting `0x2f`,
-    `/metadata` and `/cache` mounted, `/data` decrypted and mounted at `dm-14`,
-    ADB root working, and Android 16 (Lunaris 3.14) booted normally afterwards
-    without touching `boot`/`vendor_boot`/`vendor_dlkm` or `/data`.
+- **Current community build (Sapphire Community Edition, full sapphire device
+  tree, module-less):**
+  - `recovery-sapphire.img` — SHA-256 `44428dc7…36e7` (104857600 bytes);
+    ZIP `OrangeFox-R12.0-Unofficial-sapphire.zip` — SHA-256
+    `2ab5946f…03b8` (62986275 bytes).
+  - Built with the dedicated `device/xiaomi/sapphire` tree
+    (`lunch twrp_sapphire-eng`), validated in QEMU aarch64 with the real
+    FirstKernel 6.18.68 kernel and `vendor_boot` modules (both the currently
+    broken and the fixed `modules.load.recovery` lists), plus ramdisk/installer
+    audit: 0 `.ko`, credits at `/twres/credits.txt`, maintainer **IseaMan**
+    compiled into recovery, `CREDITS.txt` in the ZIP and native installer
+    `TARGET_DEVICE="sapphire"` / `TARGET_DEVICE_ALT="sapphiren"`.
+  - The module-less base (same architecture, build `b760282e…` from the
+    previous tree) was **tested on real sapphire hardware** with FirstKernel
+    6.18.68: recovery booted with 224 modules (204 first-stage modules from the
+    manifest and 20 from `vendor`/`vendor_dlkm`), battery `100% Charging 26.3°C`
+    using QG profile `qbg-battery-profile-guanyu-5000mAh-new`,
+    `focaltech_ts_i2c` + `xiaomi_touch_game` + `lct_tp` loaded with
+    `/proc/tp_info` reporting `0x2f`, `/metadata` and `/cache` mounted, `/data`
+    decrypted and mounted at `dm-14`, ADB root working, and Android 16 (Lunaris
+    3.14) booted normally afterwards without touching `boot`/`vendor_boot`/
+    `vendor_dlkm` or `/data`.
   - See `RELEASE-NOTES.md` for details.
 
 ---
@@ -63,7 +67,7 @@ Spanish documentation: [README.md](README.md) · Full credits:
 - Community credits inside recovery (**Settings → About → Credits**), maintainer
   **IseaMan** in About and `CREDITS.txt` at the root of the ZIP.
 
-## What changes compared with the OrangeFox `topaz` tree
+## What changes compared with the OrangeFox `topaz` base tree
 
 1. **Zero `.ko` in the recovery ramdisk.** The 379 FirstKernel modules under
    `prebuilt/vendor/lib/modules/1.1/` and the two loose `.ko` files under
@@ -84,14 +88,25 @@ Spanish documentation: [README.md](README.md) · Full credits:
    sapphire firmware (version `0x2f`, 69008 bytes, SHA-256
    `71d109a91da619c94229d06e833e81f93e23851e7b7fdd851815d357d956f2eb`), extracted
    from Lunaris 3.14 `/odm/firmware/`. The topaz firmware is not used.
-5. **Sapphire branding and credits.** Signed installer restricted to
+5. **Full sapphire device tree.** The tree lives at `device/xiaomi/sapphire`
+   with product `twrp_sapphire` (`twrp_sapphire.mk` and `fox_sapphire.mk`),
+   `AndroidProducts.mk` exposing `twrp_sapphire-user/userdebug/eng`,
+   `vendorsetup.sh` (`FDEVICE="sapphire"`, `TARGET_DEVICE_ALT="sapphiren"`),
+   `TARGET_OTA_ASSERT_DEVICE := sapphire,sapphiren`, `board-info.txt`
+   (`require board=sapphire|sapphiren`), `Android.mk` and `unified-script.sh`
+   limited to sapphire/sapphiren, and internal `libgptutils*.sapphire`
+   libraries. The ZIP is natively named
+   `OrangeFox-R12.0-Unofficial-sapphire.zip` with `TARGET_DEVICE="sapphire"`
+   and `TARGET_DEVICE_ALT="sapphiren"`.
+6. **Sapphire branding and credits.** Signed installer restricted to
    `sapphire`/`sapphiren`, maintainer `IseaMan` in About, community credits at
    `/twres/credits.txt` (IseaMan, AI agents, Angel, OrangeFox/TWRP base and
    community) and `CREDITS.txt` at the root of the ZIP. The
-   `tools/orangefox_sapphire_branding.sh` callback applies these changes during
+   `tools/orangefox_sapphire_branding.sh` callback installs the credits during
    the build.
-6. **`BoardConfig.mk`, `fox_topaz.mk`, `recovery.fstab`, `twrp.flags` and
-   `system.prop` are untouched.**
+7. **`BoardConfig.mk`, `fox_sapphire.mk`, `recovery.fstab`, `twrp.flags` and
+   DTB/DTBO are unchanged** (only `ro.display.series` in `system.prop` is
+   updated to `Redmi Note 13 4G`).
 
 Full technical notes (Spanish): [FIRSTKERNEL-6.18-PORT.md](FIRSTKERNEL-6.18-PORT.md).
 
@@ -214,43 +229,44 @@ The tool reads metadata only and never copies a `.ko`.
 ## Building
 
 Requirements: OrangeFox `fox_12.1` tree on Linux/WSL2 ext4 (not `/mnt/c`) and
-this device tree at `device/xiaomi/topaz`.
+this device tree at `device/xiaomi/sapphire`.
 
 ```bash
 cd ~/ofox/fox_12.1
 source build/envsetup.sh
-lunch twrp_topaz-eng
+lunch twrp_sapphire-eng
 mka adbd recoveryimage
 ```
 
-Outputs in `out/target/product/topaz/` (`topaz` is the internal base name):
+Outputs in `out/target/product/sapphire/`:
 
 - `recovery.img` (image for the `recovery` partition, no kernel).
-- `OrangeFox-R12.0-Unofficial-topaz.zip` (installer signed with the tree's test
-  keys; it already includes `CREDITS.txt`, maintainer `IseaMan` and the
+- `OrangeFox-R12.0-Unofficial-sapphire.zip` (installer signed with the tree's
+  test keys; it already includes `CREDITS.txt`, maintainer `IseaMan` and the
   installer restricted to `sapphire`/`sapphiren`).
 
-For the community release, copy/rename the outputs:
+For the community release:
 
 ```bash
-cp out/target/product/topaz/recovery.img recovery-sapphire-community.img
-cp out/target/product/topaz/OrangeFox-R12.0-Unofficial-topaz.zip \
-   OrangeFox-R12.0-Unofficial-sapphire-community.zip
-sha256sum recovery-sapphire-community.img \
-          OrangeFox-R12.0-Unofficial-sapphire-community.zip > SHA256SUMS.txt
+cp out/target/product/sapphire/recovery.img recovery-sapphire.img
+sha256sum recovery-sapphire.img \
+          out/target/product/sapphire/OrangeFox-R12.0-Unofficial-sapphire.zip \
+          > SHA256SUMS.txt
 ```
 
 The build uses `tools/orangefox_sapphire_branding.sh` through
-`FOX_LOCAL_CALLBACK_SCRIPT` (exported in `vendorsetup.sh`) plus
-`prebuilt/credits.txt`. If you change `prebuilt/` files (credits, firmware,
-manifest), force a rebuild by clearing the prebuilt timestamp and ramdisks:
+`FOX_LOCAL_CALLBACK_SCRIPT` (exported in `vendorsetup.sh`) to copy
+`prebuilt/credits.txt` into the ramdisk and `CREDITS.txt` into the ZIP; product
+and installer branding are native to sapphire. If you change `prebuilt/` files
+(credits, firmware, manifest), force a rebuild by clearing the prebuilt
+timestamp and ramdisks:
 
 ```bash
-O=out/target/product/topaz
+O=out/target/product/sapphire
 rm -f "$O/recovery/root/miui_prebuilt-timestamp" \
       "$O/obj/FAKE/miui_prebuilt_intermediates/miui_prebuilt-timestamp" \
       "$O/ramdisk-recovery.cpio" "$O/ramdisk-recovery.img" \
-      "$O/recovery.img" "$O/OrangeFox-R12.0-Unofficial-topaz.zip"
+      "$O/recovery.img" "$O/OrangeFox-R12.0-Unofficial-sapphire.zip"
 mka adbd recoveryimage
 ```
 
@@ -290,10 +306,9 @@ When reporting an issue, include model/codename, kernel version/build
   boot test was not possible because the stock kernel depends on real hardware
   (flat metadata path selection was verified). Community testing on stock/Lunaris
   is welcome.
-- This branch supports **sapphire/sapphiren** only. Although the internal build
-  target keeps the name `twrp_topaz-eng` from the base tree, recovery, installer
-  and documentation are sapphire-specific. Do not use it on `topaz`, `tapas`,
-  `creek` or other models.
+- The device tree is `device/xiaomi/sapphire` and the build target is
+  `twrp_sapphire-eng`; it supports **sapphire/sapphiren** only. Do not use it on
+  `topaz`, `tapas`, `creek` or other models.
 - This project does not modify the ROM or root the system; Magisk/ksud addons are
   OrangeFox's defaults. Always back up before flashing.
 
@@ -303,17 +318,17 @@ When reporting an issue, include model/codename, kernel version/build
 
 Full list in [CREDITS.md](CREDITS.md).
 
-- **IseaMan (`iseaprojects`)** — sapphire port, module-less recovery integration,
-  6.18 manifest, testing, documentation, builds and maintenance of branch
-  `fox-12.1-fk618`.
+- **IseaMan (`iseaprojects`)** — sapphire port, dedicated
+  `device/xiaomi/sapphire` device tree, module-less recovery integration, 6.18
+  manifest, testing, documentation, builds and maintenance.
 - **AI agents** — **Claude (Anthropic)** for the module-less community design
   review; **OpenCode AI agents** for engineering assistance, 6.18 bootloop
   debugging, QEMU validation, manifest generation and documentation.
 - **Angel (`Angelpro09xd`)** — [FirstKernel-4-Sapphire](https://github.com/Angelpro09xd/FirstKernel-4-Sapphire),
   sapphire 6.18 kernel, AnyKernel3 ZIP and technical help during the port.
-- **OrangeFox Recovery Project** — recovery, UI, installer and
-  `device/xiaomi/topaz` base tree; MrYacha, fordownloads, DarthJabba9, Ctapchuk
-  and contributors.
+- **OrangeFox Recovery Project** — recovery, UI, installer and OrangeFox base
+  tree (`device/xiaomi/topaz` in the original base); MrYacha, fordownloads,
+  DarthJabba9, Ctapchuk and contributors.
 - **TeamWin Recovery Project (TWRP)** — technical base and contributors.
 - **Darth9 / OrangeFox topaz tree** and **chickendrop89** — original
   `orangefox_device_xiaomi_tapas` tree.
@@ -326,4 +341,4 @@ Device tree and scripts in this repository are distributed under
 blobs retain their original licenses. FirstKernel is GPL-2.0; if you redistribute
 a patched ZIP, link to the corresponding kernel source.
 
-Repository: [iseaprojects/device_xiaomi_topaz](https://github.com/iseaprojects/device_xiaomi_topaz)
+Repository: [iseaprojects/device_xiaomi_sapphire](https://github.com/iseaprojects/device_xiaomi_sapphire)

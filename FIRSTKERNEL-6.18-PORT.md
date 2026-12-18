@@ -1,8 +1,9 @@
 # Port comunitario de OrangeFox para sapphire / FirstKernel 6.18
 
-Rama: `fox-12.1-fk618` (basada en `OrangeFox/device/topaz` `fox_12.1`, commit
-`b2bb6d1`). Documento técnico de la versión comunitaria sin módulos `.ko`
-empaquetados.
+Device tree: `device/xiaomi/sapphire` (rama `sapphire`, target
+`twrp_sapphire-eng`), derivado del árbol comunitario previo basado en
+`OrangeFox/device/topaz` `fox_12.1` (commit `b2bb6d1`). Documento técnico de la
+versión comunitaria sin módulos `.ko` empaquetados.
 
 ## Build de FirstKernel usado como referencia
 
@@ -66,8 +67,41 @@ los módulos instalados en el teléfono sean coherentes con el kernel de `boot`.
    - `prebuilt/Android.mk` borra `/lib/modules`, `/vendor/lib/modules` y
      `/vendor_boot` del root de recovery, crea `/lib/modules/6.18/` con el
      manifiesto y copia `prebuilt/vendor`.
-4. **Sin cambios en** `BoardConfig.mk`, `fox_topaz.mk`, `recovery.fstab`,
-   `twrp.flags`, `system.prop` ni DTB/DTBO.
+4. **Sin cambios en** `BoardConfig.mk`, `fox_sapphire.mk`, `recovery.fstab`,
+   `twrp.flags` ni DTB/DTBO (`system.prop` solo actualiza `ro.display.series` a
+   `Redmi Note 13 4G`).
+
+## Device tree full sapphire (sapphire / sapphiren)
+
+El árbol es `device/xiaomi/sapphire` con producto `twrp_sapphire` y target
+`twrp_sapphire-eng`; `sapphire` y `sapphiren` son el mismo hardware (Redmi Note
+13 4G) en variante con/sin NFC, por lo que el árbol acepta ambos codenames:
+
+- `twrp_topaz.mk` → `twrp_sapphire.mk` (`PRODUCT_RELEASE_NAME := sapphire`,
+  `PRODUCT_NAME := twrp_sapphire`, `PRODUCT_MODEL := Redmi Note 13 4G`) y
+  `fox_topaz.mk` → `fox_sapphire.mk` (mismos ajustes de UI/pantalla).
+- `AndroidProducts.mk`: `PRODUCT_MAKEFILES := $(LOCAL_DIR)/twrp_sapphire.mk` y
+  `COMMON_LUNCH_CHOICES` con `twrp_sapphire-user/userdebug/eng`.
+- `vendorsetup.sh`: `FDEVICE="sapphire"`, `TARGET_DEVICE_ALT="sapphiren"` y
+  `FOX_LOCAL_CALLBACK_SCRIPT` apuntando al callback del nuevo árbol.
+- `device.mk`: `TARGET_OTA_ASSERT_DEVICE := sapphire,sapphiren` y
+  `OF_MAINTAINER := IseaMan`.
+- `board-info.txt`: `require board=sapphire|sapphiren`.
+- `Android.mk`: `ifeq ($(TARGET_DEVICE),sapphire)`;
+  `gpt-utils/Android.bp` y `bootctrl/Android.bp`: `libgptutils.sapphire`,
+  `libgptutils-sg.sapphire`, `libgptutils-bsg.sapphire`.
+- `recovery/root/system/bin/unified-script.sh`: solo `sapphire` (23129RAA4G) y
+  `sapphiren` (23124RA7EO), ambos descritos como Xiaomi Redmi Note 13 4G, con
+  fallback a `sapphire`.
+- `system.prop`: `ro.display.series=Redmi Note 13 4G`.
+- `BoardConfig.mk`, `recovery.fstab`, `twrp.flags` y los blobs de
+  `prebuilt/` se mantienen sin cambios.
+
+Con `TARGET_PRODUCT=twrp_sapphire`, OrangeFox deriva `FOX_DEVICE=sapphire` y el
+ZIP nativo es `OrangeFox-R12.0-Unofficial-sapphire.zip`, con
+`TARGET_DEVICE="sapphire"` y `TARGET_DEVICE_ALT="sapphiren"` (ya no hace falta
+parchear el instalador en el callback).
+
 
 ## Bootloop de recovery en FirstKernel 6.18 y solución sin tocar el kernel
 
@@ -140,10 +174,9 @@ auditoría de ramdisk/ZIP.
 ## Branding, créditos y edición Sapphire Community
 
 Esta rama se distribuye como **Sapphire Community Edition** para `sapphire` /
-`sapphiren` (el target interno de compilación sigue siendo `twrp_topaz-eng` por
-herencia de la base OrangeFox; las copias de release se renombran a
-`OrangeFox-R12.0-Unofficial-sapphire-community.zip` y
-`recovery-sapphire-community.img`).
+`sapphiren` con el device tree full sapphire (`device/xiaomi/sapphire`, producto
+`twrp_sapphire`, target `twrp_sapphire-eng`). La release se publica como
+`OrangeFox-R12.0-Unofficial-sapphire.zip` y `recovery-sapphire.img`.
 
 - **Mantenedor:** `OF_MAINTAINER := IseaMan` en `device.mk` (se compila en
   `DataManager::SetDefaultValues` y aparece en «Acerca de»).
@@ -153,10 +186,9 @@ herencia de la base OrangeFox; las copias de release se renombran a
   `FOX_LOCAL_CALLBACK_SCRIPT` en `vendorsetup.sh`; `prebuilt/Android.mk` incluye
   además una copia de respaldo si `/twres` ya existe.
 - **Créditos e instalador en el ZIP:** el callback `--last-call` (justo antes de
-  firmar el ZIP) añade `CREDITS.txt` y ajusta
-  `META-INF/com/google/android/update-binary` a `TARGET_DEVICE="sapphire"` y
-  `TARGET_DEVICE_ALT="sapphire,sapphiren"`; `vendorsetup.sh` exporta
-  `TARGET_DEVICE_ALT="sapphire,sapphiren"`.
+  firmar el ZIP) añade `CREDITS.txt` a la raíz. El instalador ya es nativo de
+  sapphire: `FOX_DEVICE=sapphire` produce `TARGET_DEVICE="sapphire"` y
+  `vendorsetup.sh` exporta `TARGET_DEVICE_ALT="sapphiren"`.
 - **Créditos completos en el repo:** `CREDITS.md` (IseaMan, agentes de IA,
   Angel/Angelpro09xd por FirstKernel 6.18 y ayuda técnica, OrangeFox/TWRP, base
   topaz/tapas, Lunaris 3.14, Allenbv y comunidad sapphire).
@@ -212,13 +244,13 @@ Sustituido por el firmware de sapphire extraído de `/odm/firmware/` (Lunaris
 ```bash
 cd ~/ofox/fox_12.1
 source build/envsetup.sh
-lunch twrp_topaz-eng
+lunch twrp_sapphire-eng
 mka adbd recoveryimage
 ```
 
 Si cambias el manifiesto o archivos de `prebuilt/`, borra antes
-`out/target/product/topaz/recovery/root/miui_prebuilt-timestamp`,
-`out/target/product/topaz/obj/FAKE/miui_prebuilt_intermediates/miui_prebuilt-timestamp`,
+`out/target/product/sapphire/recovery/root/miui_prebuilt-timestamp`,
+`out/target/product/sapphire/obj/FAKE/miui_prebuilt_intermediates/miui_prebuilt-timestamp`,
 `ramdisk-recovery.*`, `recovery.img` y el ZIP.
 
 Si el conjunto de módulos de `stage1` de FirstKernel cambia, regenera el

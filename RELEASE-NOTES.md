@@ -1,24 +1,25 @@
-# Release — OrangeFox R12.0 Unofficial · sapphire (Sapphire Community Edition, módulos sin `.ko`)
+# Release — OrangeFox R12.0 Unofficial · sapphire (Sapphire Community Edition, device tree full sapphire, módulos sin `.ko`)
 
 **Fecha:** 2026-12-17
 **Edición:** Sapphire Community Edition (solo `sapphire` / `sapphiren`)
 **Dispositivo:** Xiaomi Redmi Note 13 4G (`sapphire` / `sapphiren`, SM6225-AD)
+**Device tree:** `device/xiaomi/sapphire` (producto `twrp_sapphire`, target
+`twrp_sapphire-eng`)
 **Base:** OrangeFox `fox_12.1` (árbol base OrangeFox `device/topaz` `b2bb6d1`)
-**Rama:** `fox-12.1-fk618`
+**Rama:** `sapphire`
 
 ## Artefactos
 
 | Archivo | Tamaño | SHA-256 |
 |---|---:|---|
-| `OrangeFox-R12.0-Unofficial-sapphire-community.zip` | 62986085 bytes | `954896c1ef5e0379d8463e3dc053f457a8134d5a04c05c7ab43686332334d9bd` |
-| `recovery-sapphire-community.img` | 104857600 bytes | `12369609f19185d17423694e31bc5f26e904ab45314047b8c88c463f7e7e955a` |
+| `OrangeFox-R12.0-Unofficial-sapphire.zip` | 62986275 bytes | `2ab5946ff985a521f230014b5d909c2882fadbc26ab4fa89f57b565b7d8e03b8` |
+| `recovery-sapphire.img` | 104857600 bytes | `44428dc778bc61ca86ea5b47b2aa5a454d4dea2b5f1528719a45ba54993336e7` |
 
 El ZIP está firmado con las claves de test del árbol OrangeFox (`META-INF/CERT.*`)
-y contiene el mismo `recovery.img` (SHA-256 `12369609…955a`). Incluye
-`CREDITS.txt` en la raíz y su instalador está configurado para
-`TARGET_DEVICE="sapphire"` / `TARGET_DEVICE_ALT="sapphire,sapphiren"`. El `.img`
-es un ramdisk para la partición `recovery` de la ranura activa; **no incluye
-kernel**.
+y contiene el mismo `recovery.img` (SHA-256 `44428dc7…36e7`). Incluye
+`CREDITS.txt` en la raíz y su instalador nativo está configurado para
+`TARGET_DEVICE="sapphire"` / `TARGET_DEVICE_ALT="sapphiren"`. El `.img` es un
+ramdisk para la partición `recovery` de la ranura activa; **no incluye kernel**.
 
 Firmware táctil incluido en el ramdisk:
 `vendor/firmware/focaltech_ts_fw_samsung_ft3519t.bin`
@@ -41,13 +42,24 @@ versión `0x2f`).
   `stick_verify`) y el stack táctil de sapphire (`focaltech_ts_i2c`, `lct_tp`,
   `xiaomi_touch_game`, `panel_event_notifier`, `miev`).
 - **Firmware táctil sapphire v0x2f** en lugar del firmware de topaz.
+- **Device tree full sapphire/sapphiren:** el árbol ahora vive en
+  `device/xiaomi/sapphire` con producto `twrp_sapphire`
+  (`twrp_sapphire.mk`, `fox_sapphire.mk`), `AndroidProducts.mk` con
+  `twrp_sapphire-user/userdebug/eng`, `vendorsetup.sh` con `FDEVICE="sapphire"`
+  y `TARGET_DEVICE_ALT="sapphiren"`,
+  `TARGET_OTA_ASSERT_DEVICE := sapphire,sapphiren`, `board-info.txt` con
+  `require board=sapphire|sapphiren`, `Android.mk` y
+  `recovery/root/system/bin/unified-script.sh` limitados a sapphire/sapphiren,
+  librerías internas `libgptutils*.sapphire` y `ro.display.series=Redmi Note 13
+  4G` en `system.prop`. El build sale como
+  `OrangeFox-R12.0-Unofficial-sapphire.zip` y el instalador ya lleva
+  `TARGET_DEVICE="sapphire"` / `TARGET_DEVICE_ALT="sapphiren"` de forma nativa.
 - **Branding y créditos de sapphire:** mantenedor **IseaMan** en «Acerca de»
   (`OF_MAINTAINER := IseaMan` en `device.mk`), créditos comunitarios en
   `/twres/credits.txt` (IseaMan, agentes de IA, Angel, base OrangeFox/TWRP y
-  comunidad), `CREDITS.txt` en la raíz del ZIP e instalador restringido a
-  `sapphire`/`sapphiren`. Se aplica con `tools/orangefox_sapphire_branding.sh`
-  (callback `--first-call`/`--last-call` vía `vendorsetup.sh`) y
-  `prebuilt/credits.txt`.
+  comunidad) y `CREDITS.txt` en la raíz del ZIP. Se aplica con
+  `tools/orangefox_sapphire_branding.sh` (callback `--first-call`/`--last-call`
+  vía `vendorsetup.sh`) y `prebuilt/credits.txt`.
 - **Herramientas para la comunidad:**
   - `tools/gen_stage1_manifest.py` — regenera el manifiesto 6.18 desde metadatos
     de `vendor_boot` sin copiar `.ko`.
@@ -61,7 +73,7 @@ versión `0x2f`).
 ## Verificación
 
 - **QEMU aarch64 con kernel real FirstKernel 6.18.68 (`Image`) y la build final
-  `12369609…955a`:**
+  `44428dc7…36e7` (target `twrp_sapphire-eng`):**
   - `vendor_boot` actual con `modules.load.recovery` defectuoso (incluye
     `xiaomi_touch.ko` + `focaltech_fts_i2c.ko`): sin errores de módulos ni
     `exports duplicate`, llega a segunda etapa e inicia `recovery`.
@@ -72,18 +84,24 @@ versión `0x2f`).
   (1205 bytes) idéntico a `prebuilt/credits.txt`; `IseaMan` compilado en
   `DataManager::SetDefaultValues` del binario `recovery`; ZIP con `CREDITS.txt`
   (1205 bytes), firmas `META-INF/CERT.RSA`/`CERT.SF`/`MANIFEST.MF` e instalador
-  `TARGET_DEVICE="sapphire"` / `TARGET_DEVICE_ALT="sapphire,sapphiren"`.
+  nativo `TARGET_DEVICE="sapphire"` / `TARGET_DEVICE_ALT="sapphiren"`; el ZIP
+  se genera como `OrangeFox-R12.0-Unofficial-sapphire.zip` y los props del
+  recovery salen con `ro.product.device=sapphire`, `ro.product.name=fox_sapphire`
+  y `ro.product.model=Redmi Note 13 4G`.
+- **Estado en teléfono real:** esta build del device tree full sapphire aún no se
+  ha flasheado; la validación en hardware corresponde a la base sin `.ko`
+  `b760282e…` (ver abajo).
 - **Kernel stock 5.15:** se verificó que `init` ignora `/lib/modules/6.18` y usa
   el `/lib/modules` plano del `vendor_boot` stock (la prueba completa en QEMU no
   alcanza la segunda etapa por módulos de hardware real del kernel stock, no por
   el recovery).
 - **Teléfono real (sapphire, Android 16 / Lunaris 3.14, FirstKernel 6.18.68,
-  ranura `_b`):** prueba realizada sobre la build sin `.ko` inmediatamente
-  anterior (`b760282e…33d2`), idéntica en lógica de recovery/módulos; la build
-  final Sapphire Community Edition añade solo créditos/branding y se validó en
-  QEMU y auditoría de artefactos. Recovery flasheado solo en `recovery_b` (sin
-  tocar `boot`, `vendor_boot`, `vendor_dlkm`, `dtbo`, `vbmeta` ni `/data`) y
-  probado:
+  ranura `_b`):** prueba realizada sobre la build sin `.ko` `b760282e…33d2`
+  (misma arquitectura de recovery/módulos); las builds posteriores de
+  créditos/branding y del device tree full sapphire conservan esa lógica y se
+  validaron en QEMU y auditoría de artefactos. Recovery flasheado solo en
+  `recovery_b` (sin tocar `boot`, `vendor_boot`, `vendor_dlkm`, `dtbo`, `vbmeta`
+  ni `/data`) y probado:
   - Arrancó hasta la UI de OrangeFox con **224 módulos** cargados: 204 de primera
     etapa mediante el manifiesto `/lib/modules/6.18/` (desde los `.ko` reales del
     `vendor_boot`) + 20 módulos de hardware cargados por TWRP desde
