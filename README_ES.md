@@ -1,132 +1,84 @@
-# OrangeFox Recovery R12.0 — Port comunitario para Redmi Note 13 4G (`sapphire` / `sapphiren`)
+# OrangeFox Recovery R12.0 — Xiaomi Redmi Note 13 4G (`sapphire` / `sapphiren`)
 
 Recovery **no oficial** de OrangeFox (base R12.1, versión interna R12.0) para el
 Xiaomi Redmi Note 13 4G (`sapphire` / `sapphiren`, SM6225-AD).
 
-> **Proyecto sapphire:** device tree completo y propio en
-> `device/xiaomi/sapphire` (producto `twrp_sapphire`, target
-> `twrp_sapphire-eng`), dedicado exclusivamente a **sapphire / sapphiren**
-> (Xiaomi Redmi Note 13 4G; mismo hardware, variante con/sin NFC). El instalador
-> ZIP está firmado y configurado para `sapphire` con `sapphiren` como alias
-> aceptado, y el recovery se identifica como **Sapphire Community Edition**.
+> **Dispositivos soportados:** solo `sapphire` y `sapphiren`.
 > **No lo flashes en `topaz`, `tapas`, `creek` ni otros modelos.**
 
 Documentación en inglés: [README.md](README.md) · Créditos completos:
-[CREDITS.md](CREDITS.md).
+[CREDITS.md](CREDITS.md) · Notas técnicas:
+[FIRSTKERNEL-6.18-PORT.md](FIRSTKERNEL-6.18-PORT.md)
 
 ---
 
-## Estado del proyecto
+## Estado
 
 - **Tipo:** build comunitaria, no oficial (`Unofficial`).
 - **Arquitectura:** recovery **sin módulos `.ko` empaquetados**. Usa los módulos
-  del `vendor_boot` y `vendor_dlkm` instalados en el teléfono, del mismo kernel
-  que esté en `boot`.
-- **Probado en dispositivo real (build previa con módulos, hash `0dd95a7d…`):**
-  patrón/descifrado FBE, montaje de particiones, backup/restore de `/cache`,
-  instalación de ZIP, MTP, ADB, pantalla, táctil, vibrador, linterna y batería
-  (`83% Charging 28°C`). Android 16 (Lunaris 3.14) arrancó correctamente después.
-- **Build comunitaria actual (Sapphire Community Edition, device tree full
-  sapphire, sin `.ko`):**
-  - `recovery-sapphire.img` — SHA-256 `44428dc7…36e7` (104857600 bytes);
-    ZIP `OrangeFox-R12.0-Unofficial-sapphire.zip` — SHA-256
-    `2ab5946f…03b8` (62986275 bytes).
-  - Compilada con el device tree propio `device/xiaomi/sapphire`
-    (`lunch twrp_sapphire-eng`), validada en QEMU aarch64 con el kernel real de
-    FirstKernel 6.18.68 y el `vendor_boot` real (lista `modules.load.recovery`
-    defectuosa actual y lista corregida) y auditada en ramdisk/instalador:
-    0 `.ko`, créditos en `/twres/credits.txt`, mantenedor **IseaMan** compilado
-    en el recovery, `CREDITS.txt` en el ZIP e instalador nativo con
-    `TARGET_DEVICE="sapphire"` y `TARGET_DEVICE_ALT="sapphiren"`.
-  - La base sin `.ko` (misma arquitectura, build `b760282e…` del árbol previo)
-    fue **probada en sapphire real** con FirstKernel 6.18.68: arrancó recovery
-    con 224 módulos (204 de primera etapa desde el manifiesto y 20 desde
-    `vendor`/`vendor_dlkm`), batería `100% Charging 26.3°C` con perfil QG
-    `qbg-battery-profile-guanyu-5000mAh-new`, `focaltech_ts_i2c` +
-    `xiaomi_touch_game` + `lct_tp` cargados con `/proc/tp_info` en `0x2f`,
-    `/metadata` y `/cache` montados, `/data` descifrado y montado en `dm-14`, ADB
-    root funcional, y Android 16 (Lunaris 3.14) arrancó normalmente después sin
-    tocar `boot`/`vendor_boot`/`vendor_dlkm` ni `/data`.
-  - Detalle en `RELEASE-NOTES.md`.
+  de `vendor_boot` y `vendor_dlkm` instalados en el teléfono, del mismo kernel
+  que está en `boot`.
+- **Device tree:** `device/xiaomi/sapphire` — producto `twrp_sapphire`, target
+  `twrp_sapphire-eng`, rama `sapphire`.
+- **Release:** `OrangeFox-R12.0-Unofficial-sapphire.zip` y
+  `recovery-sapphire.img` — ver [Releases](https://github.com/iseaprojects/device_xiaomi_sapphire/releases).
+- **Validación:** compilada con el device tree propio de sapphire, probada en
+  QEMU aarch64 con el kernel real FirstKernel 6.18.68 (lista
+  `modules.load.recovery` actual y corregida), auditada como ramdisk/ZIP
+  (0 `.ko`, firmware táctil, créditos, instalador firmado) y flasheada en
+  `recovery_b` en un sapphire real (Android 16 arrancó normal después). La
+  prueba completa de recovery en hardware se hizo sobre la build base sin `.ko`
+  `b760282e…`, que comparte la misma lógica de recovery/módulos. Detalle en
+  [RELEASE-NOTES.md](RELEASE-NOTES.md).
+
+### Build actual
+
+| Archivo | Tamaño | SHA-256 |
+|---|---:|---|
+| `OrangeFox-R12.0-Unofficial-sapphire.zip` | 62986275 bytes | `2ab5946ff985a521f230014b5d909c2882fadbc26ab4fa89f57b565b7d8e03b8` |
+| `recovery-sapphire.img` | 104857600 bytes | `44428dc778bc61ca86ea5b47b2aa5a454d4dea2b5f1528719a45ba54993336e7` |
+
+El ZIP está firmado con las claves de test del árbol OrangeFox (`META-INF/CERT.*`),
+tiene el instalador nativo configurado para `TARGET_DEVICE="sapphire"` /
+`TARGET_DEVICE_ALT="sapphiren"`, incluye `CREDITS.txt` en la raíz y contiene el
+mismo `recovery.img`. El `.img` es un ramdisk para la partición `recovery` de la
+ranura activa; **no incluye kernel**.
 
 ---
 
 ## Características
 
-- Descifrado FBE / `metadata` y soporte de `/data` F2FS con encriptación
-  (sin formatear ni borrar datos).
+- Descifrado FBE / `metadata` y soporte de `/data` F2FS con encriptación (sin
+  formatear ni borrar datos).
 - Dispositivo A/B con `vendor_boot`, `init_boot`, `dtbo` y `vendor_dlkm`.
 - ADB, MTP, sideload, OTG USB, microSD, fastbootd, backup/restore, flash de ZIP e
   imágenes, gestor de apps y addons de OrangeFox.
 - Pantalla y táctil de sapphire (driver `focaltech_ts_i2c`, firmware v0x2f).
-- Batería/charging con perfil QG de sapphire (`qcom-qpnp-qg` + autenticación de
-  batería).
+- Batería/charging con perfil QG de sapphire (`qcom-qpnp-qg` + módulos de
+  autenticación de batería).
 - Vibrador vía HAL AIDL y linterna.
 - Créditos comunitarios dentro del recovery (**Ajustes → Acerca de → Créditos**),
   mantenedor **IseaMan** en «Acerca de» y `CREDITS.txt` en la raíz del ZIP.
 
-## Qué cambia respecto al árbol base OrangeFox (`topaz`)
-
-1. **Cero `.ko` en el ramdisk de recovery.** Se eliminaron los 379 módulos de
-   FirstKernel que estaban en `prebuilt/vendor/lib/modules/1.1/` y los dos `.ko`
-   sueltos de `prebuilt/vendor_boot/`. El recovery ya no arrastra binarios
-   compilados para una build concreta de kernel; los módulos los aporta el
-   kernel/ROM instalado en el teléfono.
-2. **Primera etapa (`init`) desde `vendor_boot`.** En kernels 6.18 se incluye
-   únicamente un **manifiesto de texto** en `/lib/modules/6.18/` (4 archivos,
-   0 `.ko`) con rutas absolutas `/lib/modules/<módulo>.ko`, que apuntan a los
-   `.ko` reales del `vendor_boot` instalado. En kernels stock 5.15 ese directorio
-   se ignora y se usa directamente la lista del `vendor_boot`.
-3. **Segunda etapa (TWRP) desde `vendor_dlkm`.** `TW_LOAD_VENDOR_MODULES` carga
-   los módulos de hardware de sapphire, incluidos los 5 módulos de autenticación
-   de batería (`battery_auth_class`, `auth_battery`, `ds28e30_verify`,
-   `slg_verify`, `stick_verify`) y el stack táctil (`focaltech_ts_i2c`, `lct_tp`,
-   `xiaomi_touch_game`, `panel_event_notifier`, `miev`).
-4. **Firmware táctil de sapphire.** `prebuilt/vendor/firmware/focaltech_ts_fw_samsung_ft3519t.bin`
-   es el firmware oficial de sapphire (versión `0x2f`, 69008 bytes,
-   SHA-256 `71d109a91da619c94229d06e833e81f93e23851e7b7fdd851815d357d956f2eb`),
-   extraído de `/odm/firmware/` de Lunaris 3.14. No se usa el firmware de topaz.
-5. **Device tree full sapphire.** El árbol vive en `device/xiaomi/sapphire` con
-   producto `twrp_sapphire` (`twrp_sapphire.mk` y `fox_sapphire.mk`),
-   `AndroidProducts.mk` con `twrp_sapphire-user/userdebug/eng`,
-   `vendorsetup.sh` (`FDEVICE="sapphire"`, `TARGET_DEVICE_ALT="sapphiren"`),
-   `TARGET_OTA_ASSERT_DEVICE := sapphire,sapphiren`, `board-info.txt` con
-   `require board=sapphire|sapphiren`, `Android.mk` y `unified-script.sh`
-   limitados a sapphire/sapphiren y librerías internas `libgptutils*.sapphire`.
-   El ZIP sale nativamente como `OrangeFox-R12.0-Unofficial-sapphire.zip` con
-   `TARGET_DEVICE="sapphire"` y `TARGET_DEVICE_ALT="sapphiren"`.
-6. **Branding y créditos de sapphire.** Instalador firmado para
-   `sapphire`/`sapphiren`, mantenedor `IseaMan` en «Acerca de», créditos
-   comunitarios en `/twres/credits.txt` (IseaMan, agentes de IA, Angel, base
-   OrangeFox/TWRP y comunidad) y `CREDITS.txt` en la raíz del ZIP. El callback
-   `tools/orangefox_sapphire_branding.sh` instala los créditos durante el build.
-7. **`BoardConfig.mk`, `fox_sapphire.mk`, `recovery.fstab`, `twrp.flags` y
-   DTB/DTBO se mantienen** (en `system.prop` solo se actualiza
-   `ro.display.series` a `Redmi Note 13 4G`).
-
-El detalle técnico completo está en [FIRSTKERNEL-6.18-PORT.md](FIRSTKERNEL-6.18-PORT.md).
-
 ---
 
-## Requisitos y compatibilidad
+## Compatibilidad
 
 | Kernel / ROM en `boot` + `vendor_boot` | Estado | Notas |
 |---|---|---|
-| **FirstKernel 6.18.x** (`Angelpro09xd/FirstKernel-4-Sapphire`), incluidas builds actuales 6.18.68 | Compatible sin pasos extra | El manifiesto `/lib/modules/6.18/` corrige la lista de primera etapa de FirstKernel (ver más abajo) y TWRP carga el resto desde `vendor_dlkm`. |
-| **FirstKernel 6.18.x con el parche de kernel aplicado** | Compatible | El manifiesto sigue siendo válido y evita depender de la lista del `vendor_boot`. |
+| **FirstKernel 6.18.x** (`Angelpro09xd/FirstKernel-4-Sapphire`), incluidas builds actuales 6.18.68 | Funciona sin pasos extra | El manifiesto `/lib/modules/6.18/` corrige la lista de primera etapa de FirstKernel y TWRP carga el resto desde `vendor_dlkm`. |
+| **FirstKernel 6.18.x con el parche de kernel aplicado** | Funciona | El manifiesto sigue siendo válido y elimina la dependencia de la lista de recovery del `vendor_boot`. |
 | **Kernel stock 5.15** (HyperOS / Lunaris 3.14 u otras ROM basadas en stock) | Compatible | El manifiesto 6.18 se ignora; se usan los módulos del `vendor_boot` stock. Se agradecen reportes de la comunidad. |
-| Otros kernels 6.18 personalizados | Depende de sus nombres de módulos | Si derivan de FirstKernel suelen coincidir. Si cambian el conjunto de módulos, regenera el manifiesto con `tools/gen_stage1_manifest.py`. |
-| Kernel 5.15 con módulos de FirstKernel, o kernel 6.18 con `vendor_boot`/`vendor_dlkm` de otra build | **No compatible** | Nunca mezcles stacks de kernel: `vermagic` y CRCs de modversions deben coincidir entre `boot`, `vendor_boot` y `vendor_dlkm`. |
+| Otros kernels 6.18 personalizados | Depende de sus nombres de módulos | Si derivan de FirstKernel suelen coincidir. Si cambia el conjunto de módulos, regenera el manifiesto con `tools/gen_stage1_manifest.py`. |
+| Kernel 5.15 con módulos de FirstKernel, o kernel 6.18 con `vendor_boot`/`vendor_dlkm` de otra build | **No compatible** | Nunca mezcles stacks de kernel: `vermagic` y los CRCs de modversions deben coincidir entre `boot`, `vendor_boot` y `vendor_dlkm`. |
 
-Requisitos generales:
+Requisitos:
 
-- Bootloader desbloqueado y recovery personalizado previamente instalado (o
-  fastboot para instalar la imagen).
-- Tener a mano una copia de seguridad de las particiones de arranque
-  (`boot`, `vendor_boot`, `dtbo`, `vbmeta`, `recovery`, `init_boot`) antes de
-  tocar nada.
-- El kernel y los módulos de `vendor_boot`/`vendor_dlkm` deben ser del **mismo
-  build**.
+- Bootloader desbloqueado y un recovery personalizado ya instalado (o acceso a
+  fastboot).
+- Copia de seguridad de las particiones de arranque (`boot`, `vendor_boot`,
+  `dtbo`, `vbmeta`, `recovery`, `init_boot`) antes de flashear nada.
+- Kernel, módulos de `vendor_boot` y `vendor_dlkm` deben ser del **mismo build**.
 
 ---
 
@@ -138,22 +90,20 @@ Requisitos generales:
 
 ### Método A — Desde OrangeFox/TWRP existente (recomendado)
 
-1. Copia el ZIP de la release al teléfono.
-2. Entra al recovery actual y flashea
-   `OrangeFox-R12.0-Unofficial-sapphire-community.zip` como ZIP normal, **sin
-   wipes**.
-3. Reinicia a recovery. El instalador de OrangeFox coloca la imagen en la
-   partición `recovery` de la ranura activa. El ZIP valida que el dispositivo
-   sea `sapphire` o `sapphiren`.
+1. Copia `OrangeFox-R12.0-Unofficial-sapphire.zip` al teléfono.
+2. Entra al recovery actual y flashea el ZIP como uno normal, **sin wipes**.
+3. Reinicia a recovery. El instalador de OrangeFox escribe la imagen en la
+   partición `recovery` de la ranura activa y valida que el dispositivo sea
+   `sapphire` o `sapphiren`.
 
 ### Método B — Desde bootloader con fastboot
 
-Usa la imagen `recovery-sapphire-community.img` (sin kernel embebido). Comprueba
-tu ranura activa y flashea **solo** la partición `recovery` de esa ranura:
+Usa `recovery-sapphire.img` (solo ramdisk, sin kernel embebido). Comprueba tu
+ranura activa y flashea **solo** la partición `recovery` de esa ranura:
 
 ```bash
 fastboot getvar current-slot          # por ejemplo: b
-fastboot flash recovery_b recovery-sapphire-community.img
+fastboot flash recovery_b recovery-sapphire.img
 ```
 
 (Si tu ranura activa es `_a`, usa `recovery_a`.)
@@ -164,13 +114,10 @@ fastboot flash recovery_b recovery-sapphire-community.img
   este recovery.
 
 Después del primer arranque, deja que el recovery termine de iniciar; si el
-táctil no responde en el primer segundo, espera a que carguen los módulos de
+táctil no responde al principio, espera a que carguen los módulos de
 `vendor_dlkm`.
 
 ### Volver al recovery anterior
-
-Si guardaste una imagen previa de tu partición `recovery` (por ejemplo
-`recovery_b.img`), restáurala desde fastboot:
 
 ```bash
 fastboot flash recovery_b /ruta/a/tu/recovery_b.img
@@ -178,30 +125,30 @@ fastboot flash recovery_b /ruta/a/tu/recovery_b.img
 
 ---
 
-## Cómo funciona el recovery sin módulos `.ko`
+## Cómo funciona
 
-Android `init` de primera etapa busca módulos en dos lugares:
+Android `init` de primera etapa busca módulos en:
 
-1. Primero un directorio versionado `/lib/modules/<mayor>.<menor>` que coincida
-   con el kernel en ejecución.
-2. Si no existe (o no carga ninguno), usa el directorio plano `/lib/modules` que
-   aporta el `vendor_boot`.
+1. Un directorio versionado `/lib/modules/<mayor>.<menor>` que coincida con el
+   kernel en ejecución.
+2. Si no existe, el directorio plano `/lib/modules` que aporta el `vendor_boot`.
 
-Este recovery **no contiene ningún `.ko`**. En su lugar:
+Este recovery **no contiene ningún `.ko`**:
 
-- Para kernels **6.18** incluye `prebuilt/stage1-manifest-6.18/`, copiado al
-  ramdisk como `/lib/modules/6.18/`. Contiene solo `modules.load.recovery`,
-  `modules.dep`, `modules.softdep` y `modules.blocklist`. Su `modules.dep` usa
-  rutas absolutas (`/lib/modules/foo.ko: …`) para que `libmodprobe` cargue los
-  archivos regulares reales del `vendor_boot` instalado. La lista elimina
-  `xiaomi_touch.ko` y `focaltech_fts_i2c.ko`, que en FirstKernel 6.18 actual
-  chocan con `xiaomi_touch_game.ko`/`focaltech_ts_i2c.ko` y provocan un bootloop
-  de recovery.
-- Para kernels **5.15** (stock) el directorio `6.18` no coincide con la versión
-  del kernel y `init` usa el `/lib/modules` del `vendor_boot` stock.
+- Para kernels **6.18**, `prebuilt/stage1-manifest-6.18/` se instala en el ramdisk
+  como `/lib/modules/6.18/`. Contiene solo `modules.load.recovery`, `modules.dep`,
+  `modules.softdep` y `modules.blocklist`. Su `modules.dep` usa rutas absolutas
+  (`/lib/modules/foo.ko: …`) para que `libmodprobe` cargue los archivos regulares
+  reales del `vendor_boot` instalado. La lista elimina `xiaomi_touch.ko` y
+  `focaltech_fts_i2c.ko`, que chocan con `xiaomi_touch_game.ko` /
+  `focaltech_ts_i2c.ko` en las builds actuales de FirstKernel 6.18 y dejan el
+  recovery en un bucle en el logo.
+- Para kernels **5.15** (stock), el directorio `6.18` no coincide y `init` usa el
+  `/lib/modules` plano del `vendor_boot` stock.
 - En la **segunda etapa**, TWRP monta `/vendor` y `/vendor_dlkm` y carga la lista
   `TW_LOAD_VENDOR_MODULES` de `device.mk` (táctil, batería, autenticación de
-  batería, USB, display, cámara, vibrador, etc.).
+  batería, USB, display, cámara, vibrador, etc.), incluidos los 5 módulos de
+  autenticación de batería y el stack táctil de sapphire.
 
 ### Por qué existe el manifiesto 6.18
 
@@ -209,39 +156,60 @@ El `modules.load.recovery` de `stage1` de FirstKernel 6.18 actual incluye a la v
 `xiaomi_touch.ko` y `xiaomi_touch_game.ko`, que exportan los mismos símbolos con
 CRCs de modversions distintos. El `init` de primera etapa carga la lista en modo
 estricto y aborta con `exports duplicate symbol get_xiaomi_touch_class`, dejando
-el recovery en un bucle en el logo. Además, el `vendor_boot` de FirstKernel no
-incluye los 5 módulos de autenticación de batería en `stage1` (están en
-`vendor_dlkm`, y TWRP los carga después).
+el recovery en un bucle en el logo. Además, el `stage1` del `vendor_boot` de
+FirstKernel no incluye los 5 módulos de autenticación de batería (están en
+`vendor_dlkm` y TWRP los carga después).
 
-El manifiesto resuelve el problema **sin modificar el kernel ni el
-`vendor_boot`** y sin empaquetar `.ko`. También dejamos un parche para el repo de
+El manifiesto resuelve ambos problemas **sin modificar el kernel ni el
+`vendor_boot`** y sin empaquetar `.ko`. También hay un parche para el repo de
 FirstKernel en
 [`kernel-patches/firstkernel-6.18-stage1-touch-fix.patch`](kernel-patches/firstkernel-6.18-stage1-touch-fix.patch)
-y un script para parchear un ZIP AnyKernel3 ya descargado en
-[`tools/patch_firstkernel_ak3.py`](tools/patch_firstkernel_ak3.py) (opcional,
-para quien prefiera corregir también su kernel; no es necesario para usar este
-recovery).
+y un script opcional para parchear un ZIP AnyKernel3 ya descargado en
+[`tools/patch_firstkernel_ak3.py`](tools/patch_firstkernel_ak3.py); ninguno es
+necesario para usar este recovery.
 
 ### Regenerar el manifiesto
 
-Si actualizas FirstKernel 6.18 y cambia el conjunto de módulos de `stage1`:
+Si una build nueva de FirstKernel 6.18 cambia el conjunto de módulos de `stage1`:
 
 ```bash
-# Extrae el vendor_boot de tu kernel (o usa el directorio lib/modules de stage1)
 python3 tools/gen_stage1_manifest.py /ruta/a/lib/modules prebuilt/stage1-manifest-6.18
-# Ajusta con --drop / --blocklist si hace falta; el valor por defecto elimina
-# xiaomi_touch.ko y focaltech_fts_i2c.ko.
+# Por defecto elimina xiaomi_touch.ko y focaltech_fts_i2c.ko; usa --drop/--blocklist para ajustar.
 ```
 
-El generador solo lee metadatos (`modules.load.recovery`, `modules.dep`,
-`modules.softdep`); no copia ningún `.ko`.
+El generador solo lee metadatos y nunca copia un `.ko`.
+
+### Diferencias respecto al árbol base OrangeFox `topaz`
+
+- **Cero `.ko` en el ramdisk:** se eliminaron los 379 módulos de FirstKernel y los
+  dos `.ko` sueltos del árbol base anterior.
+- **Firmware táctil de sapphire:**
+  `prebuilt/vendor/firmware/focaltech_ts_fw_samsung_ft3519t.bin` (versión `0x2f`,
+  69008 bytes, SHA-256
+  `71d109a91da619c94229d06e833e81f93e23851e7b7fdd851815d357d956f2eb`),
+  extraído de `/odm/firmware/` de Lunaris 3.14.
+- **Device tree full sapphire:** `device/xiaomi/sapphire`, producto
+  `twrp_sapphire` (`twrp_sapphire.mk`, `fox_sapphire.mk`),
+  `TARGET_OTA_ASSERT_DEVICE := sapphire,sapphiren`, `board-info.txt` con
+  `require board=sapphire|sapphiren`, `unified-script.sh` limitado a
+  sapphire/sapphiren y librerías internas `libgptutils*.sapphire`. El ZIP sale
+  nativamente como `OrangeFox-R12.0-Unofficial-sapphire.zip` con
+  `FOX_DEVICE="sapphire"`.
+- **Branding y créditos:** mantenedor `OF_MAINTAINER := IseaMan` en `device.mk`,
+  créditos instalados en `/twres/credits.txt` y `CREDITS.txt` añadido al ZIP por
+  `tools/orangefox_sapphire_branding.sh` (callback de build).
+- **Sin cambios en su mayoría:** `BoardConfig.mk`, `fox_sapphire.mk`,
+  `recovery.fstab`, `twrp.flags` y DTB/DTBO; solo se actualizó
+  `ro.display.series` en `system.prop` a `Redmi Note 13 4G`.
+
+Historial técnico completo: [FIRSTKERNEL-6.18-PORT.md](FIRSTKERNEL-6.18-PORT.md).
 
 ---
 
 ## Compilación
 
-Requisitos: árbol OrangeFox `fox_12.1` (Linux/WSL2 sobre ext4, no uses
-`/mnt/c` para compilar) y este device tree en `device/xiaomi/sapphire`.
+Requisitos: árbol OrangeFox `fox_12.1` (Linux/WSL2 sobre ext4, no uses `/mnt/c`
+para compilar) y este device tree en `device/xiaomi/sapphire`.
 
 ```bash
 cd ~/ofox/fox_12.1
@@ -298,9 +266,9 @@ mka adbd recoveryimage
 - **Batería sin capacidad o sin temperatura:** TWRP carga los módulos de
   autenticación de batería desde `vendor_dlkm` en la segunda etapa; si el kernel
   no los tiene en `vendor_dlkm`, el perfil QG no puede inicializar.
-- **El ZIP no flashea:** verifica que el archivo descargado coincida con
-  `SHA256SUMS.txt`, que el teléfono sea `sapphire`/`sapphiren` y que el recovery
-  tenga la ranura activa correcta. El instalador rechaza otros codenames.
+- **El ZIP no flashea:** verifica que el archivo coincida con `SHA256SUMS.txt`,
+  que el teléfono sea `sapphire`/`sapphiren` y que el recovery tenga la ranura
+  activa correcta. El instalador rechaza otros codenames.
 
 Para reportar un fallo, incluye modelo/codename, build y versión del kernel
 (`uname -a`), ROM, hash de la release y, si puedes, `/tmp/recovery.log`.
